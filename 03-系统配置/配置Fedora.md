@@ -5,6 +5,7 @@
 > 这是一篇系统配置板块的整合文档，只提供部分内容，详细步骤在各链接篇里。我使用的是 KDE 桌面环境。
 
 ## 配置时间
+
 1. 设置时区为上海
 
     ```bash
@@ -26,11 +27,13 @@
 ---
 
 ## 配置分辨率、刷新率和界面缩放匹配合适的屏幕显示
-![](../images/fedora/Fedora-configs/kde-config-3.png)
+
+![KDE 显示设置，分辨率、刷新率和缩放](../images/fedora/Fedora-configs/kde-config-3.png)
 
 ---
 
 ## 配置 konsole
+
 1. 调整文字大小及字体
 
     ```text
@@ -46,16 +49,26 @@
 ---
 
 ## 配置字体
+
 1. 启用第三方仓库
 
     ```bash
-    sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+    sudo dnf install --nogpgcheck \
+        --repofrompath \
+        'terra,https://repos.fyralabs.com/terra$releasever' \
+        terra-release
     ```
 
 2. 安装常用字体包
 
     ```bash
-    sudo dnf install jetbrains-mono-fonts-all.noarch google-noto-emoji-fonts.noarch google-noto-sans-cjk-fonts.noarch jetbrainsmono-nerd-fonts fontawesome-fonts-all sarasa-gothic-fonts
+    sudo dnf install \
+        jetbrains-mono-fonts-all.noarch \
+        google-noto-emoji-fonts.noarch \
+        google-noto-sans-cjk-fonts.noarch \
+        jetbrainsmono-nerd-fonts \
+        fontawesome-fonts-all \
+        sarasa-gothic-fonts
     ```
 
 - 参考文档：
@@ -69,9 +82,11 @@
   - [配置字体](配置字体.md)
 
 ## 配置终端代理
+>
 > 待更新：旧的 `.bashrc` 写 `http_proxy` 做法已不再适用，正在按 TUN 直连重写，写好前不要照旧做法配。
 
 ## (可选) 将默认 Home 为中文文件夹修改为英文
+
 解决在终端中输入中文路径的痛点。
 
 1. 重命名
@@ -113,6 +128,7 @@
 ---
 
 ## 配置软件源并更新软件包
+
 1. 备份官方软件源
 
     ```bash
@@ -130,7 +146,7 @@
 
     ```bash
     sudo sed -e 's|^metalink=|#metalink=|g' \
-        -e 's|^#baseurl=http://download.example/pub/fedora/linux|baseurl=http://mirrors.tuna.tsinghua.edu.cn/fedora|g' \
+    -e 's|^#baseurl=.*|baseurl=http://mirrors.tuna.tsinghua.edu.cn/fedora|g' \
         -i.bak \
         /etc/yum.repos.d/fedora.repo \
         /etc/yum.repos.d/fedora-updates.repo
@@ -139,7 +155,10 @@
 4. 启用自由和非自由 RPM 软件仓库
 
     ```bash
-    sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+    FEDORA_VERSION=$(rpm -E %fedora)
+    sudo dnf install \
+        https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${FEDORA_VERSION}.noarch.rpm\
+        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VERSION}.noarch.rpm
     ```
 
 5. 替换掉 Fedora 自带的 Flatpak 仓库
@@ -155,7 +174,10 @@
     - 将 Fedora Flatpak 包替换为 Flathub 上的等效包
 
     ```bash
-    flatpak install --reinstall flathub $(flatpak list --app-runtime=org.fedoraproject.Platform --columns=application | tail -n +1 )
+    flatpak install --reinstall flathub $(
+        flatpak list --app-runtime=org.fedoraproject.Platform \
+            --columns=application | tail -n +1
+    )
     ```
 
     - 移除受限的 Fedora 仓库
@@ -199,6 +221,7 @@
 ---
 
 ## 配置主机名
+
 ```bash
 sudo hostnamectl set-hostname fedora
 # fedora 改成需要的名字
@@ -207,6 +230,7 @@ sudo hostnamectl set-hostname fedora
 ---
 
 ## (可选) 配置系统级快照
+
 [Snapper-实现快照功能](../05-软件配置/Snapper-实现快照功能.md)
 
 注：在自由的系统中，需要自己确定每次执行的命令是什么功能，如果不确定使用系统快照是明智的选择。
@@ -214,6 +238,7 @@ sudo hostnamectl set-hostname fedora
 ---
 
 ## 安装显卡驱动
+
 1. NVIDIA显卡驱动
 
     [安装Nvidia显卡驱动并开启硬件编解码](安装Nvidia显卡驱动并开启硬件编解码.md)
@@ -229,11 +254,13 @@ sudo hostnamectl set-hostname fedora
 ---
 
 ## 添加更多的音频相关组件
+
 [音频相关组件](音频相关组件.md)
 
 ---
 
 ## 文本编辑器 Vim 和 Git
+
 1. 安装 Vim 和 Git
 
     ```bash
@@ -278,6 +305,7 @@ sudo hostnamectl set-hostname fedora
 ---
 
 ## 安装输入法
+
 1. 安装 Fcitx5 软件包及工具
 
     ```bash
@@ -302,6 +330,7 @@ sudo hostnamectl set-hostname fedora
 ---
 
 ## 配置GRUB
+
 1. 编辑 GRUB 配置
 
     ```bash
@@ -332,45 +361,49 @@ sudo hostnamectl set-hostname fedora
   - [Grub-配置grub](../05-软件配置/Grub-配置grub.md)
 
 ## 配置 Firefox 浏览器
+
 ```text
 右上角三条横线 -> 设置 -> 主页
 ```
 
 1. (可选) 移除 Fedora 官方创建的标签页
 
-    ![](../images/fedora/Fedora-configs/firefox-config-1.png)
+    ![Firefox 设置，移除 Fedora 官方标签页](../images/fedora/Fedora-configs/firefox-config-1.png)
 
 2. 更改搜索引擎为 Bing
 
-    ![](../images/fedora/Fedora-configs/firefox-config-2.png)
+    ![Firefox 设置，更改搜索引擎为 Bing](../images/fedora/Fedora-configs/firefox-config-2.png)
 
 ---
 
 ## 配置 KDE
+
 ```text
 设置 -> 显示器和监视器
 ```
 
 1. 修改显示和监视器设置
 
-    ![](../images/fedora/Fedora-configs/kde-config-2.png)
+    ![KDE 设置，显示器和监视器](../images/fedora/Fedora-configs/kde-config-2.png)
 
 2. 关闭将鼠标移动至左上角屏幕边缘开启窗口平铺展示
 
-    ![](../images/fedora/Fedora-configs/kde-config-1.png)
+    ![KDE 设置，关闭屏幕边缘热区平铺](../images/fedora/Fedora-configs/kde-config-1.png)
 
 ---
 
 ## 推荐软件
+
 日常：btop ncdu yt-dlp aria2 mpv bluedevil
 
 中文输入：fcitx5-autostart wqy-microhei-fonts
 
 截图：flameshot grim slurp
 
-虚拟化： qemu libvirt virt-manager virt-viewer — sudo dnf group install --with-optional virtualization 一键装
+虚拟化：qemu、libvirt、virt-manager、virt-viewer
+
+一键装：`sudo dnf group install --with-optional virtualization`
 
 游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode gpu-screen-recorder
 
 ---
-
