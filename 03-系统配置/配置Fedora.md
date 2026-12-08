@@ -1,28 +1,17 @@
-# 说明
+# 配置Fedora
 
-这是一篇系统配置板块的整合文档，只提供部分内容，具体的内容部分是在其他章节中，我使用的是 KDE 桌面环境，美化通常没有。
+> 适用：Fedora 45（KDE） · 最后整理：2026-12-08 · 状态：整理中
+>
+> 这是一篇系统配置板块的整合文档，只提供部分内容，详细步骤在各链接篇里。我使用的是 KDE 桌面环境，美化通常没有。
 
 ## 配置时间
 
-1. 设置时区为上海
-
-    ```bash
-    sudo timedatectl set-timezone Asia/Shanghai
-    ```
-
-2. (可选) 将 RTC 改为 UTC 模式
-
-    ```bash
-    sudo timedatectl set-local-rtc 0
-    # Fedora44 默认使用模式的与 Windows 一致，双系统不建议修改。
-    ```
+设置时区为上海，双系统时间问题见相关篇。
 
 - 更多说明可以看：
 
   - [设置时区](设置时区.md)
   - [解决与Windows系统共存的问题](../06-一些问题/解决与Windows系统共存的问题.md)
-
----
 
 ## 配置分辨率、刷新率和界面缩放匹配合适的屏幕显示
 
@@ -48,186 +37,31 @@
 
 ## 配置字体
 
-1. 启用第三方仓库
+字体安装与更换详见独立篇。
 
-    ```bash
-    sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
-    ```
-
-2. 安装常用字体包
-
-    ```bash
-    sudo dnf install jetbrains-mono-fonts-all.noarch google-noto-emoji-fonts.noarch google-noto-sans-cjk-fonts.noarch jetbrainsmono-nerd-fonts fontawesome-fonts-all sarasa-gothic-fonts
-    ```
-
-- 参考文档：
-
-  - [terra](https://terrapkg.com/)
-
----
+- [配置字体](配置字体.md)
 
 ## 配置终端代理
 
-解决终端不能访问系统代理。
-
-1. 编辑.bashrc
-
-    ```bash
-    vim ~/.bashrc
-    ```
-
-2. 添加代理地址
-  
-    ```bash
-    # proxy
-    export http_proxy=http://代理地址:端口
-    export https_proxy=http://代理地址:端口
-    export all_proxy=socks5://代理地址:端口
-    export no_proxy=localhost,代理地址,::端口
-    ```
-
-3. 让 sudo 读取当前用户代理
-
-    - 临时使用
-
-    ```bash
-    sudo -E 
-    ```
-
-    - 永久使用
-
-    ```bash
-    echo 'Defaults env_keep += "http_proxy https_proxy all_proxy no_proxy"' | sudo tee /etc/sudoers.d/proxy
-    ```
+> 待更新：旧的 `.bashrc` 写 `http_proxy` 做法已不再适用，正在按 TUN 直连重写，写好前不要照旧做法配。
 
 ## (可选) 将默认 Home 为中文文件夹修改为英文
 
-解决在终端中输入中文路径的痛点。
-
-1. 重命名
-
-    将中文目录重命名和启动的文件移动至新文件夹
-
-    ```bash
-    cd
-    mv 公共 Public
-    mv 文档 Documents
-    mv 模板 Templates
-    mv 音乐 Music
-    mv 图片 Pictures
-    mv 视频 Video
-    mv 下载 Downloads
-    mv 桌面 Desktop
-    ```
-
-2. 自动修改
-
-    ```bash
-    # 1.安装软件包
-    sudo dnf install xdg-user-dirs-gtk-update
-
-    # 2.临时将语言设置为英文
-    export LC_ALL=en_US.UTF-8
-    # 在重启或者注销后失效
-
-    # 3.更新目录配置
-    xdg-user-dirs-update --force 
-
-    # 4.如果使用的是 ked 桌面环境需要在文件管理器中重新配置标签页对应的路径
-    ```
+解决在终端中输入中文路径的痛点，做法是重命名中文目录，再用 `xdg-user-dirs-update` 更新配置。
 
 - 更多说明可以看：
 
   - [将Home目录中的默认中文文件夹改为英文](将Home目录中的默认中文文件夹改为英文.md)
 
----
-
 ## 配置软件源并更新软件包
 
-1. 备份官方软件源
-
-    ```bash
-    sudo cp /etc/yum.repos.d/fedora.repo /etc/yum.repos.d/fedora.repo.bak
-    sudo cp /etc/yum.repos.d/fedora-updates.repo /etc/yum.repos.d/fedora-updates.repo.bak
-    ```
-
-2. 更新本地缓存
-
-    ```bash
-    sudo dnf makecache
-    ```
-
-3. 替换软件源
-
-    ```bash
-    sudo sed -e 's|^metalink=|#metalink=|g' \
-        -e 's|^#baseurl=http://download.example/pub/fedora/linux|baseurl=http://mirrors.tuna.tsinghua.edu.cn/fedora|g' \
-        -i.bak \
-        /etc/yum.repos.d/fedora.repo \
-        /etc/yum.repos.d/fedora-updates.repo
-    ```
-
-4. 启用自由和非自由 RPM 软件仓库
-
-    ```bash
-    sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-    ```
-
-5. 替换掉 Fedora 自带的 Flatpak 仓库
-
-    可以解决 Kde 桌面环境带的图形化软件商店的使用。
-
-    - 添加 Flathub 完整仓库
-
-    ```bash
-    sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-    ```
-
-    - 将 Fedora Flatpak 包替换为 Flathub 上的等效包
-
-    ```bash
-    flatpak install --reinstall flathub $(flatpak list --app-runtime=org.fedoraproject.Platform --columns=application | tail -n +1 )
-    ```
-
-    - 移除受限的 Fedora 仓库
-
-    ```bash
-    sudo flatpak remote-delete fedora
-    ```
-
-6. (可选) Appimage 包格式支持
-
-    - 安装 Fuse
-
-    ```bash
-    sudo dnf install -y fuse fuse-libs
-    ```
-
-    - 安装管理工具
-
-    ```bash
-    sudo flatpak install -y flathub it.mijorus.gearlever
-    ```
-
-7. 更新软件包
-
-    ```bash
-    sudo dnf upgrade
-    # 更新完成后重启系统
-    ```
+先换源、启用 RPM Fusion、更新系统，Flatpak 等其他来源见相关篇，命令速查见 Dnf 篇。
 
 - 更多说明建议看：
 
   - [使用其他包管理器](使用其他包管理器.md)
   - [Dnf-常用命令](../04-常用命令/Dnf-常用命令.md)
   - [更新软件包和系统](更新软件包和系统.md)
-
-- 参考文档：
-
-  - [Fedora-Noble-Setup](https://github.com/wz790/Fedora-Noble-Setup?tab=readme-ov-file#first-things)
-  - [Reddit Fedora Wiki Flatpak](https://www.reddit.com/r/Fedora/wiki/index/flatpak/?screen_view_count=5)
-
----
 
 ## 配置主机名
 
@@ -283,9 +117,6 @@ sudo hostnamectl set-hostname fedora
     git config --global user.name "名字"
     git config --global user.email "邮箱@example.com"
 
-    # 2.配置代理
-    git config --global http.proxy http://代理地址:端口
-    git config --global https.proxy https://代理地址:端口
     ```
 
 3. (可选) 安装 vscodium 或 vscode
@@ -311,62 +142,24 @@ sudo hostnamectl set-hostname fedora
     # 进入官网下载 .rpm 后缀软件包
 
     # 2.2 安装 vscode 
-    sudo dnf instasll 软件包路径
+    sudo dnf install 软件包路径
     ```
 
 ---
 
 ## 安装输入法
 
-1. 安装 Fcitx5 软件包及工具
-
-    ```bash
-    sudo dnf install fcitx5 fcitx5-chinese-addons fcitx5-configtool kcm-fcitx5
-    ```
-
-    - `fcitx5`：Fcitx5 输入法主程序；
-    - `fcitx5-chinese-addons`：Fcitx5 额外中文包，提供拼音五笔等输入；
-    - `fcitx5-configtool`：Fcitx5 输入法配置工具；
-    - `kcm-fcitx5` : 将 Fcitx5 输入法配置集成到 KDE 桌面环境中的设置中。
-
-2. 在 KDE 设置中启用 Fcitx5 输入法
-
-    ```text
-    设置 -> 键盘 -> 虚拟键盘 -> Fcitx5 Wayland 启动器
-    ```
+安装 Fcitx5 及中文附加包，在 KDE 设置里启用 Fcitx5，详见输入法篇。
 
 - 更多说明建议看：
 
   - [Fcitx5-输入法配置](../05-软件配置/Fcitx5-输入法配置.md)
 
----
-
 ## 配置GRUB
 
-1. 编辑 GRUB 配置
+改 `/etc/default/grub` 后用 `grub2-mkconfig` 重新生成配置，详见 GRUB 篇。
 
-    ```bash
-    sudo vim /etc/default/grub
-
-    # 分辨率和刷新率根据实际需求设置，如果不添加没有问题。
-    找到 GRUB_CMDLINE_LINUX 这一行，在末尾添加（注意在引号内）：
-    video=1920x1080@60
-
-
-    # 记忆上一次所选启动项
-    GRUB_SAVEDEFAULT="true"
-
-    # 用于配合扫描其他操作系统
-    GRUB_DISABLE_OS_PROBER=false
-    ```
-
-2. 更新 GRUB
-
-    ```bash
-    sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-    ```
-
----
+- [Grub-配置grub](../05-软件配置/Grub-配置grub.md)
 
 ## 配置 Firefox 浏览器
 
@@ -413,3 +206,4 @@ sudo hostnamectl set-hostname fedora
 游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode gpu-screen-recorder
 
 ---
+
