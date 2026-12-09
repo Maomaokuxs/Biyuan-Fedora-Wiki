@@ -1,6 +1,6 @@
 # 配置Fedora
 
-> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后整理：2026-12-08 · 状态：整理中
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后整理：2026-12-09 · 状态：整理中
 >
 > 这是一篇系统配置板块的整合文档，只提供部分内容，详细步骤在各链接篇里。我使用的是 KDE 桌面环境。
 
@@ -288,8 +288,59 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 ---
 
 ## 配置终端代理
->
-> 待更新：旧的 `.bashrc` 写 `http_proxy` 做法已不再适用，正在按 TUN 直连重写，写好前不要照旧做法配。
+
+终端默认不走系统代理，两种方式二选一：系统代理只对认环境变量的程序生效，TUN 模式全部流量都走。
+
+### 方式一：系统代理
+
+1. 在 FlClash 里打开系统代理。
+
+2. 编辑 `.bashrc`，加上代理变量：
+
+    ```bash
+    # proxy，FlClash 默认端口 7897
+    export http_proxy=http://127.0.0.1:7897
+    export https_proxy=http://127.0.0.1:7897
+    export all_proxy=socks5://127.0.0.1:7897
+    export no_proxy=localhost,127.0.0.1,::1
+    ```
+
+    改完重开一个终端生效。
+
+3. 让 `sudo` 也能读到代理：
+
+    - 只用一次：`sudo -E 命令`
+    - 永久生效：
+
+    ```bash
+    echo 'Defaults env_keep += "http_proxy https_proxy all_proxy no_proxy"' \
+        | sudo tee /etc/sudoers.d/proxy
+    ```
+
+4. dnf 不读环境变量，用 `sudo` 打开 `/etc/dnf/dnf.conf`，加上一行：
+
+    ```ini
+    proxy=http://127.0.0.1:7897
+    ```
+
+### 方式二：TUN 模式
+
+1. 装 COPR 的 flclash 0.9.5-2 及以上，TUN 需要的 SELinux 策略和 udev 规则都在包里。
+
+2. 在 FlClash 设置里打开 TUN 模式。
+
+3. 关掉系统代理，`.bashrc` 里的代理变量注释掉，`/etc/dnf/dnf.conf` 里的 `proxy=` 那行删掉。
+
+TUN 模式下终端不用配任何东西，ping、dnf 这些也都走代理。
+
+### 两种方式切换对照
+
+| | 系统代理 | TUN 模式 |
+| --- | --- | --- |
+| FlClash 系统代理 | 开 | 关 |
+| FlClash TUN | 关 | 开 |
+| `.bashrc` 代理变量 | 写上 | 注释掉 |
+| `/etc/dnf/dnf.conf` 的 `proxy=` | 留着 | 删掉 |
 
 ---
 
