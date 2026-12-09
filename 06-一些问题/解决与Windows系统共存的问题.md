@@ -63,7 +63,7 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
 - **现象**
   
-  在制作好 fedora 的启动 U 盘 后并设置了启动项，但是依旧不能加载。
+  在制作好 [fedora](../02-基础知识/术语表.md#发行版与版本) 的启动 U 盘 后并设置了启动项，但是依旧不能加载。
 
 - **原因**
 
@@ -193,7 +193,7 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
       /mnt/win：本地挂载点，所有 Windows 共享文件将出现在此目录。
 
-      cifs：文件系统类型，CIFS 是 SMB 协议在 Linux 内核中的实现模块。
+      cifs：文件系统类型，CIFS 是 SMB 协议在 Linux [内核](../02-基础知识/术语表.md#系统与服务)中的实现模块。
 
       credentials=/home/biyuan/.smbcredentials，指定凭据文件路径，避免密码明文暴露在 /etc/fstab 中。
 
@@ -203,7 +203,7 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
       x-systemd.automount，按需挂载，系统启动时不立即挂载该共享，只有首次访问 /mnt/win 时才触发挂载，网络不可用时不影响开机。
 
-      x-systemd.idle-timeout=60，空闲 60 秒后自动卸载该共享。
+      x-[systemd](../02-基础知识/术语表.md#系统与服务).idle-timeout=60，空闲 60 秒后自动卸载该共享。
 
       actimeo=3，目录项/文件属性缓存超时时间，单位秒，避免频繁查询服务器，属性缓存保持有效 3 秒。3 秒内再次 ls 直接读缓存，不发网络请求。
 

@@ -1,6 +1,6 @@
 # 说明
 
-这篇文档旨在快速的查阅一些dnf命令，如果你擅长英文的话可以使用`man dnf`直接查看帮助手册。
+这篇文档旨在快速的查阅一些[dnf](../02-基础知识/术语表.md#软件包与仓库)命令，如果你擅长英文的话可以使用`man dnf`直接查看帮助手册。
 
 ---
 
@@ -59,7 +59,7 @@ sudo dnf config-manager setopt <仓库ID>.enabled=1
 sudo dnf config-manager setopt <仓库ID>.enabled=0
 ```
 
-- 启用fedora copr仓库
+- 启用[fedora](../02-基础知识/术语表.md#发行版与版本) [copr](../02-基础知识/术语表.md#发行版与版本)仓库
 
 ```bash
 sudo dnf copr enable 维护者/仓库名称
@@ -98,13 +98,13 @@ sudo dnf copr enable vaniiiiii/kaczynski-ted
 
     - **政策**：严格遵守 Fedora 的 FOSS 准则
 
-3. RPM Fusion（第三方）
+3. [RPM Fusion](../02-基础知识/术语表.md#发行版与版本)（第三方）
 
     - **性质**：由社区维护的非官方仓库
 
     - **内容**：包含 Fedora 因法律、专利或政策原因不能直接分发的软件
 
-      - 多媒体编解码器（如 MP3、H.264、AAC）
+      - 多媒体[编解码器](../02-基础知识/术语表.md#系统与服务)（如 MP3、H.264、AAC）
 
       - NVIDIA/AMD 闭源显卡驱动
 

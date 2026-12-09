@@ -16,9 +16,9 @@
 
 - **(可选)安装 grub-btrfs 和 dnf5-autosnapper**
 
-⚠️注意：这两个软件包需要将snapper配置完成后再使用。
+⚠️注意：这两个软件包需要将[snapper](../02-基础知识/术语表.md#文件系统与存储)配置完成后再使用。
 
-1. 安装并启用grub-btrfs
+1. 安装并启用[grub](../02-基础知识/术语表.md#启动与安全)-[btrfs](../02-基础知识/术语表.md#文件系统与存储)
 
     - 启用第三方仓库
 
@@ -245,7 +245,7 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
     sudo systemctl list-timers --all | grep snapper
     ```
 
-- **立即运行一次快照创建**
+- **立即运行一次[快照](../02-基础知识/术语表.md#文件系统与存储)创建**
 
 1. 手动触发时间线快照
 
@@ -259,7 +259,7 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
     sudo journalctl -u snapper-timeline.service -n 10
     ```
 
-3. 使用dnf命令后自动创建快照
+3. 使用[dnf](../02-基础知识/术语表.md#软件包与仓库)命令后自动创建快照
 
     - 安装dnf5-autosnapper
 
@@ -462,7 +462,7 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
     sudo chown root:root /etc/sysconfig/snapper
     ````
 
-    - 修复 SELinux 上下文
+    - 修复 [SELinux](../02-基础知识/术语表.md#启动与安全) 上下文
 
     不执行这一步可能会遇到这种报错：
 
@@ -486,7 +486,7 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
 
 2. 遇到报错为： 创建配置失败 (creating btrfs subvolume .snapshots failed since it already exists)。
 
-    - 删除相对应的子卷，比如根目录下
+    - 删除相对应的[子卷](../02-基础知识/术语表.md#文件系统与存储)，比如根目录下
 
     ```bash
     # 列出所有快照

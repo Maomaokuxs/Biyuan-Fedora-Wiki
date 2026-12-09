@@ -1,6 +1,6 @@
 # 配置Fedora
 
-> 适用：Fedora 45（KDE） · 最后整理：2026-12-08 · 状态：整理中
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后整理：2026-12-08 · 状态：整理中
 >
 > 这是一篇系统配置板块的整合文档，只提供部分内容，详细步骤在各链接篇里。我使用的是 KDE 桌面环境。
 
@@ -52,7 +52,7 @@
         /etc/yum.repos.d/fedora-updates.repo
     ```
 
-4. 启用自由和非自由 RPM 软件仓库
+4. 启用自由和非自由 [RPM](../02-基础知识/术语表.md#软件包与仓库) 软件仓库
 
     ```bash
     FEDORA_VERSION=$(rpm -E %fedora)
@@ -61,11 +61,11 @@
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${FEDORA_VERSION}.noarch.rpm
     ```
 
-5. 替换掉 Fedora 自带的 Flatpak 仓库
+5. 替换掉 Fedora 自带的 [Flatpak](../02-基础知识/术语表.md#软件包与仓库) 仓库
 
     可以解决 Kde 桌面环境带的图形化软件商店的使用。
 
-    - 添加 Flathub 完整仓库
+    - 添加 [Flathub](../02-基础知识/术语表.md#软件包与仓库) 完整仓库
 
     ```bash
     sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
@@ -123,7 +123,7 @@
 ## 安装多媒体解码器
 
 Fedora 默认不带私有解码器，不装解码器，浏览器里的视频放不了。
-上面开了 RPM Fusion 之后做两步：
+上面开了 [RPM Fusion](../02-基础知识/术语表.md#发行版与版本) 之后做两步：
 
 1. 把系统自带的精简版 ffmpeg 换成完整版
 
@@ -138,7 +138,7 @@ Fedora 默认不带私有解码器，不装解码器，浏览器里的视频放�
         gstreamer1-plugins-ugly gstreamer1-plugin-libav
     ```
 
-硬件加速按显卡走，装驱动那节里有。
+硬件加速按显卡走，装[驱动](../02-基础知识/术语表.md#系统与服务)那节里有。
 
 - 更多说明可以看：
 
@@ -149,11 +149,11 @@ Fedora 默认不带私有解码器，不装解码器，浏览器里的视频放�
 
 ## 安装显卡驱动
 
-1. NVIDIA显卡驱动
+1. [NVIDIA](../02-基础知识/术语表.md#显卡与音频)显卡驱动
 
     [安装Nvidia显卡驱动并开启硬件编解码](安装Nvidia显卡驱动并开启硬件编解码.md)
 
-2. AMD 和 Intel 显卡驱动
+2. [AMD](../02-基础知识/术语表.md#显卡与音频) 和 [Intel](../02-基础知识/术语表.md#显卡与音频) 显卡驱动
 
     [安装AMD和Intel显卡驱动](安装AMD和Intel显卡驱动.md)
 
@@ -171,7 +171,7 @@ Fedora 默认不带私有解码器，不装解码器，浏览器里的视频放�
 
 [Snapper-实现快照功能](../05-软件配置/Snapper-实现快照功能.md)
 
-注：在自由的系统中，要自己确定每条命令是干什么的，不确定就先拍快照。
+注：在自由的系统中，要自己确定每条命令是干什么的，不确定就先拍[快照](../02-基础知识/术语表.md#文件系统与存储)。
 
 ---
 
@@ -353,7 +353,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
 ## 安装 Vim 和 Git
 
-1. 安装 Vim 和 Git
+1. 安装 [Vim](../02-基础知识/术语表.md#终端与编辑器) 和 [Git](../02-基础知识/术语表.md#工具与服务)
 
     ```bash
     sudo dnf install vim git 
@@ -368,7 +368,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
     ```
 
-3. (可选) 安装 vscodium 或 vscode
+3. (可选) 安装 [vscodium](../02-基础知识/术语表.md#终端与编辑器) 或 vscode
 
     ```bash
     # 1.1 添加 包含 vscodium 的软件仓库
@@ -404,7 +404,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
 ## 配置启动菜单 GRUB
 
-1. 编辑 GRUB 配置
+1. 编辑 [GRUB](../02-基础知识/术语表.md#启动与安全) 配置
 
     ```bash
     sudo vim /etc/default/grub

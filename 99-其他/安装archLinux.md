@@ -175,13 +175,13 @@ setfont ter-132b
   
   3.4.1 方案一：方便使用btrfs快照功能
 
-  | 目录 | 分区 | 文件系统 | 子卷 | 大小 |
+  | 目录 | 分区 | 文件系统 | [子卷](../02-基础知识/术语表.md#文件系统与存储) | 大小 |
   | --------- | --------- | ------ | ------ | ------ |
   | **/efi** | /dev/nvme0n1p1 | fat32 | | 100MB |
-  | **/** | /dev/nvme0n1p2 | btrfs | @ | 不限 |
+  | **/** | /dev/nvme0n1p2 | [btrfs](../02-基础知识/术语表.md#文件系统与存储) | @ | 不限 |
   | **/home** | /dev/nvme0n1p2 | btrfs | @home | 不限 |
 
-  3.4.2 方案二：使用 LVM 管理 / 和 /home 方便调整分区大小以及跨磁盘容
+  3.4.2 方案二：使用 [LVM](../02-基础知识/术语表.md#文件系统与存储) 管理 / 和 /home 方便调整分区大小以及跨磁盘容
 
   | 目录 | 分区 | 文件系统 | 大小 |
   | --------- | --------- | ------ | ----- |
@@ -329,7 +329,7 @@ setfont ter-132b
   grub-install --target=x86_64-efi --efi-directory=/efi --boot-directory=/efi --bootloader-id=arch
   ```
   
-  5.7 将 /efi/grub 链接至 /boot/efi
+  5.7 将 /efi/[grub](../02-基础知识/术语表.md#启动与安全) 链接至 /boot/efi
   
   ```shell
   ln -s /efi/grub /boot/grub

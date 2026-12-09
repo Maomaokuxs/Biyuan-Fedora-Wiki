@@ -53,7 +53,7 @@ biyuan@fedoralinux:~$ sudo systemctl status display-manager
      Active: active (running) since Thu 2026-02-19 14:05:35 CST; 1h 3min ago
 ```
 
-- **删除 sddm 软件包**
+- **删除 [sddm](../02-基础知识/术语表.md#桌面与显示) 软件包**
 
 ```bash
 sudo dnf remove sddm

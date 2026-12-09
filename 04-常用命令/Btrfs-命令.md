@@ -28,7 +28,7 @@ sudo btrfs filesystem du -s /path/to/dir
 
 ## 子卷（Subvolumes）管理
 
-- 创建子卷：
+- 创建[子卷](../02-基础知识/术语表.md#文件系统与存储)：
 
 ```bash
 sudo btrfs subvolume create /path/to/subvol
@@ -56,7 +56,7 @@ sudo btrfs subvolume get-default /
 
 ## 快照（Snapshots）操作
 
-- 创建只读快照：
+- 创建只读[快照](../02-基础知识/术语表.md#文件系统与存储)：
 
 ```bash
 sudo btrfs subvolume snapshot -r / /snapshots/root_backup
@@ -98,7 +98,7 @@ sudo btrfs balance start /
 
 ## 多设备管理（RAID）
 
-Btrfs 可以在线添加或移除磁盘，无需卸载文件系统。
+[Btrfs](../02-基础知识/术语表.md#文件系统与存储) 可以在线添加或移除磁盘，无需卸载文件系统。
 
 - 添加新硬盘：
 

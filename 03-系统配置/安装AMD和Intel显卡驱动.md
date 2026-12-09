@@ -17,12 +17,12 @@ sudo dnf install mesa-vulkan-drivers vulkan-loader  libva-utils
 ```
 
 - mesa-vulkan-drivers，Mesa 的 Vulkan 驱动，包含 AMD 的 RADV
-- vulkan-loader，Vulkan 加载器，连接应用和驱动
+- vulkan-loader，Vulkan 加载器，连接应用和[驱动](../02-基础知识/术语表.md#系统与服务)
 - libva-utils，提供 vainfo 等命令行工具，检测 VA-API 状态
   
 ## AMD（视频加速）
 
-替换默认驱动为 freeworld 版本以获得完整编解码器支持（H.264/HEVC）：
+替换默认驱动为 freeworld 版本以获得完整[编解码器](../02-基础知识/术语表.md#系统与服务)支持（H.264/HEVC）：
 
 ```bash
 sudo dnf install mesa-va-drivers mesa-va-drivers-freeworld  --allowerasing

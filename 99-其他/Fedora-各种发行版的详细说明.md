@@ -6,11 +6,11 @@
 
 该类别包含各种不同服务场景的版本，为个人电脑提供的 Fedora 工作站版本，使用 gnome 为桌面环境，其定制版是使用 kde 为桌面环境的 Fedora KDE Plasma 桌面；适用于服务器的 Fedora 服务器版；用于“物联网”服务器的 Fedora IOT 版；适用于容器化的Fedora CoreOS 版，专注于云网络上的 Fedora Cloud版。
 
-- **Fedora 工作站**
+- **[Fedora](../02-基础知识/术语表.md#发行版与版本) 工作站**
   
   - 下载地址：[https://fedoraproject.org/workstation/download/](https://fedoraproject.org/workstation/download/)
 
-- **Fedora KDE Plasma 桌面**
+- **Fedora [KDE Plasma](../02-基础知识/术语表.md#桌面与显示) 桌面**
   
   - 该版本（使用 KDE Plasma 作为桌面环境）也可以通过使用 Live USB、CD 或 DVD 进行安装。
   - 下载地址：[https://fedoraproject.org/kde/download/](https://fedoraproject.org/kde/download/)
@@ -39,7 +39,7 @@
 
 ## 2\. Spins
 
-该类别提供多种除了 gnome 和 ked 除外的其他桌面环境，通常适用于个人电脑。
+该类别提供多种除了 [gnome](../02-基础知识/术语表.md#桌面与显示) 和 ked 除外的其他桌面环境，通常适用于个人电脑。
 
 - **Fedora Spins**
   
@@ -51,16 +51,16 @@
 
 该类别的特点是整个系统一次性更新，如果出现任何问题，更新都不会生效，可以回滚到之前的版本，图形应用程序通过 Flatpak 安装，实现容器化，并且提供多种桌面环境。
 
-- Fedora Silverblue
-- Fedora 的一个原子桌面版本，采用 GNOME 桌面，是面向容器化工作流程的优秀平台。
+- Fedora [Silverblue](../02-基础知识/术语表.md#发行版与版本)
+- Fedora 的一个原子桌面版本，采用 GNOME 桌面，是面向[容器](../02-基础知识/术语表.md#工具与服务)化工作流程的优秀平台。
 - 更多信息请访问[https://fedoraproject.org/atomic-desktops/silverblue/](https://fedoraproject.org/atomic-desktops/silverblue/)
 
-- **Fedora Kinoite**
+- **Fedora [Kinoite](../02-基础知识/术语表.md#发行版与版本)**
   
   - Fedora 的一个原子桌面版本，采用 KDE Plasma 桌面。
   - 更多信息请访问 [https://fedoraproject.org/atomic-desktops/kinoite/](https://fedoraproject.org/atomic-desktops/kinoite/)
 
-- **Fedora Sway Atomic**
+- **Fedora Sway [Atomic](../02-基础知识/术语表.md#发行版与版本)**
   
   - Fedora 的一个原子桌面版本，采用 Sway 平铺式窗口管理器。
   - 更多信息请访问 [https://fedoraproject.org/atomic-desktops/sway/](https://fedoraproject.org/atomic-desktops/sway/)

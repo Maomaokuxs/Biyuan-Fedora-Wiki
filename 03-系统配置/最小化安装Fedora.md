@@ -26,7 +26,7 @@
 
 ## 更新系统软件包
 
-1. 安装 dnf 插件
+1. 安装 [dnf](../02-基础知识/术语表.md#软件包与仓库) 插件
 
     有时候升级时会遇到网速比较慢的状况，安装这个插件可以自动选择延迟较低的软件源。
 
@@ -58,17 +58,17 @@
 
 [Snapper-实现快照功能](../05-软件配置/Snapper-实现快照功能.md)
 
-注：在自由的系统中，需要自己确定每次执行的命令是什么功能，如果不确定使用系统快照是明智的选择。
+注：在自由的系统中，需要自己确定每次执行的命令是什么功能，如果不确定使用系统[快照](../02-基础知识/术语表.md#文件系统与存储)是明智的选择。
 
 ---
 
 ## 安装显卡驱动
 
-1. NVIDIA显卡驱动
+1. [NVIDIA](../02-基础知识/术语表.md#显卡与音频)显卡[驱动](../02-基础知识/术语表.md#系统与服务)
 
     [安装Nvidia显卡驱动并开启硬件编解码](安装Nvidia显卡驱动并开启硬件编解码.md)
 
-2. AMD 和 Intel 显卡驱动
+2. [AMD](../02-基础知识/术语表.md#显卡与音频) 和 [Intel](../02-基础知识/术语表.md#显卡与音频) 显卡驱动
 
     [安装AMD和Intel显卡驱动](安装AMD和Intel显卡驱动.md)
 
@@ -80,9 +80,9 @@
 
 ## 配置fedora默认开机动画
 
-1. 安装 Plymouth 核心组件
+1. 安装 [Plymouth](../02-基础知识/术语表.md#启动与安全) 核心组件
 
-    安装启动动画程序以及 Fedora 的默认主题包：
+    安装启动动画程序以及 [Fedora](../02-基础知识/术语表.md#发行版与版本) 的默认主题包：
 
     ```Bash
     sudo dnf install plymouth plymouth-scripts
@@ -109,7 +109,7 @@
     # 需要将 Plymouth 模块直接打包进初始内存盘，这样它才能在根文件系统挂载前启动。
     ```
 
-5. 修改 GRUB 配置
+5. 修改 [GRUB](../02-基础知识/术语表.md#启动与安全) 配置
 
     ```Bash
     sudo vi /etc/default/grub
@@ -169,7 +169,7 @@ sudo dnf install xdg-desktop-portal-gnome xdg-desktop-portal-wlr
     sudo dnf install greetd tuigreet
     ```
 
-2. 配置 Greetd
+2. 配置 [Greetd](../02-基础知识/术语表.md#启动与安全)
 
     - 编辑 /etc/greetd/config.toml，将默认启动项改为 tuigreet：
 
@@ -192,7 +192,7 @@ sudo dnf install xdg-desktop-portal-gnome xdg-desktop-portal-wlr
         user = "greetd"
         ```
 
-    - 检查 NVIDIA 权限与内核参数
+    - 检查 NVIDIA 权限与[内核](../02-基础知识/术语表.md#系统与服务)参数
 
         如果 D-Bus 没问题但依然黑屏，通常是显卡没“醒”。
 
@@ -292,7 +292,7 @@ sudo hostnamectl set-hostname fedora
 
 ## （可选）将旧 @home 子卷复制到新系统
 
-1. 交换 home子卷
+1. 交换 home[子卷](../02-基础知识/术语表.md#文件系统与存储)
 
     [Btrfs文件系统之间交换子卷](../06-一些问题/Btrfs文件系统之间交换子卷.md)
 

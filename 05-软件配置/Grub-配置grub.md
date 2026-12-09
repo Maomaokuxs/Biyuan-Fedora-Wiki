@@ -2,7 +2,7 @@
 
 - fedora grub 默认配置中将不显示内核调试输出以及控制台日志，下面提供一些命令来显示这些内容。
 
-- 我的修改前 grub 配置文件内容，配置文件路径：/etc/default/grub
+- 我的修改前 [grub](../02-基础知识/术语表.md#启动与安全) 配置文件内容，配置文件路径：/etc/default/grub
 
 ```txt
 GRUB_TIMEOUT=5
@@ -39,7 +39,7 @@ GRUB_CMDLINE_LINUX="rd.luks.uuid=luks-aea5a643-311b-4a15-b4e9-08940ff9577b rd.dr
 
 `rhgb (Red Hat Graphical Boot)`：启用图形化启动界面，显示 Fedora 的徽标和进度条，隐藏内核和服务的详细输出。
 
-`quiet`：抑制大部分内核消息，只显示严重错误，使启动界面更简洁。
+`quiet`：抑制大部分[内核](../02-基础知识/术语表.md#系统与服务)消息，只显示严重错误，使启动界面更简洁。
 
 ### 2. (可选) 如果需要更详细的调试输出，还可以添加以下参数
 

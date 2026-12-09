@@ -247,7 +247,7 @@ sudo dnf upgrade myapp
 
 ## 不同类型应用的打包策略
 
-| 类型 | 打包策略 | COPR 是否合适 |
+| 类型 | 打包策略 | [COPR](../02-基础知识/术语表.md#发行版与版本) 是否合适 |
 | ------ | --------- | ------------- |
 | tar.gz 二进制（如 kazumi、splayer） | 解压到 `/usr/lib64/%{name}/`，symlink 到 `/usr/bin/` | ✅ 合适 |
 | jar（如 hmcl） | 复制 jar + 生成 shell wrapper | ✅ 合适 |

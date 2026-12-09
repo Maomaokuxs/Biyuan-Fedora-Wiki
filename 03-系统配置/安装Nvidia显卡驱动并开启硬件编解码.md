@@ -4,11 +4,11 @@
 
   - Fedora版本：Fedora Linux 44 (KDE Plasma Desktop Edition) x86_64
 
-  - GPU: NVIDIA GeForce RTX 4060
+  - GPU: [NVIDIA](../02-基础知识/术语表.md#显卡与音频) GeForce RTX 4060
 
-  - WM: KWin (Wayland)
+  - WM: [KWin](../02-基础知识/术语表.md#桌面与显示) ([Wayland](../02-基础知识/术语表.md#桌面与显示))
 
-- 建议关闭安全启动安装，如果需要启用务必看`检测安全启动并安装密钥`这一节的内容。
+- 建议关闭[安全启动](../02-基础知识/术语表.md#启动与安全)安装，如果需要启用务必看`检测安全启动并安装密钥`这一节的内容。
 
 ## 1. 启用自由和非自由软件仓库
 
@@ -16,7 +16,7 @@
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 ```
 
-- 在 Fedora 41 及更高版本上：*
+- 在 [Fedora](../02-基础知识/术语表.md#发行版与版本) 41 及更高版本上：*
 
 ```bash
 sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
@@ -96,7 +96,7 @@ sudo dnf config-manager --enable fedora-cisco-openh264
     sudo dnf install xorg-x11-drv-nvidia-340xx-cuda # 可选，用于支持 CUDA 6.5 及更早版本
     ```
 
-6. 已停止维护显卡驱动
+6. 已停止维护显卡[驱动](../02-基础知识/术语表.md#系统与服务)
 
 | 显卡系列 | 支持至版本 |
 | --- | --- |
@@ -121,7 +121,7 @@ Fedora 的 RPM Fusion 仓库提供 akmod-nvidia 驱动，akmod 指的是 Automat
 sudo dnf update -y 
 ```
 
-- 如果内核更新还需要重启系统应用内核更新
+- 如果[内核](../02-基础知识/术语表.md#系统与服务)更新还需要重启系统应用内核更新
 
 ```bash
 sudo systemctl reboot
@@ -201,7 +201,7 @@ sudo systemctl reboot
     sudo kmodgenca -a
     ```
 
-    - 现在需要在 MOK 中注册公钥，使用以下命令注册带有证书的新密钥对：
+    - 现在需要在 [MOK](../02-基础知识/术语表.md#启动与安全) 中注册公钥，使用以下命令注册带有证书的新密钥对：
 
     ```bash
     sudo mokutil --import /etc/pki/akmods/certs/public_key.der
@@ -268,7 +268,7 @@ sudo dnf install libva-nvidia-driver libva-utils libva-nvidia-driver
 
 如果解码 H.264 还是卡顿，那么需要执行以下命令将 fedora 官方仓库提供的只包含自由/开源编解码器的 FFmpeg 更改为 RPM Fusion 仓库中包含完整编解码器（包括非自由如 H.264）的 FFmpeg
 
-在执行之前确保开启了 RPM Fusion 仓库的软件源
+在执行之前确保开启了 [RPM Fusion](../02-基础知识/术语表.md#发行版与版本) 仓库的软件源
 
 ```bash
 sudo dnf swap ffmpeg-free ffmpeg --allowerasing

@@ -24,7 +24,7 @@ Fedora 是一个由社区维护基于自由开源软件的 `Linux` 发行版，�
 
 - **Spins**
   
-  该类别提供多种除 Gnome 和 KDE 之外的其他桌面环境，通常适用于个人电脑。
+  该类别提供多种除 [Gnome](../02-基础知识/术语表.md#桌面与显示) 和 KDE 之外的其他桌面环境，通常适用于个人电脑。
   
   - [Fedora Xfce Desktop](https://fedoraproject.org/spins/xfce)
   - [Fedora Cinnamon Desktop](https://fedoraproject.org/spins/cinnamon)
@@ -39,7 +39,7 @@ Fedora 是一个由社区维护基于自由开源软件的 `Linux` 发行版，�
   - [Fedora KDE Mobile Desktop](https://fedoraproject.org/spins/kde-mobile)
   - [Fedora COSMIC Desktop](https://fedoraproject.org/spins/cosmic)
 
-- **Atomic Desktops**
+- **[Atomic](../02-基础知识/术语表.md#发行版与版本) Desktops**
   
   该类别的特点是整个系统一次性更新，如果出现任何问题，更新都不会生效，可以回滚到之前的版本，图形应用程序通过 Flatpak 安装，实现容器化，并且提供多种桌面环境。
   

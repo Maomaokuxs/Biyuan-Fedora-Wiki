@@ -111,7 +111,7 @@ virsh net-list --all
   | `--cdrom` | 指定安装 ISO，必须放在 QEMU 可读的路径下 |
   | `--network network=default` | 使用默认 NAT 网络 |
   | `--graphics spice,listen=none` | 启用 SPICE 图形，通过 virt-viewer 连接 |
-  | `--boot uefi` | 使用 UEFI 引导（OVMF） |
+  | `--boot uefi` | 使用 [UEFI](../02-基础知识/术语表.md#启动与安全) 引导（OVMF） |
   | `--check disk_size=off` | 跳过磁盘空间检查（稀疏分配时宿主机可能显示空间不足） |
 
 - **连接显示**

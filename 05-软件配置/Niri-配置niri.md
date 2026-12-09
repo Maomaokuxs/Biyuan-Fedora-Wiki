@@ -4,13 +4,13 @@
 
 ## 安装 niri
 
-1. 启用 copr 仓库
+1. 启用 [copr](../02-基础知识/术语表.md#发行版与版本) 仓库
 
     ```bash
     sudo dnf copr enable alternateved/niri 
     ```
 
-2. 安装 niri
+2. 安装 [niri](../02-基础知识/术语表.md#桌面与显示)
 
     ```bash
     sudo dnf install niri
@@ -26,7 +26,7 @@
     sudo vim ~/.config/niri/config.kdl
     ```
 
-2. 修改终端为 kitty
+2. 修改终端为 [kitty](../02-基础知识/术语表.md#终端与编辑器)
 
     ```text
     Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
@@ -79,7 +79,7 @@
 8. 修改壁纸
 
     ```bash
-    sudo dnf install swaybg
+    sudo [dnf](../02-基础知识/术语表.md#软件包与仓库) install swaybg
     ```
 
     ```text
@@ -186,7 +186,7 @@
 2. 修改 niri 配置文件
 
     ```bash
-    vim ~/.config/niri/config.kdl
+    [vim](../02-基础知识/术语表.md#终端与编辑器) ~/.config/niri/config.kdl
     ```
 
     ```shell

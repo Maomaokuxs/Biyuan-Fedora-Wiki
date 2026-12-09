@@ -34,7 +34,7 @@ sudo btrfs device add /dev/nvme0n1p7 /
 
     UUID 是文件系统级别的标识，加入 Btrfs 池的多个设备共享同一 UUID。PARTUUID 是 GPT 分区表级别的标识，每个分区唯一，不受文件系统影响。
 
-2. **systemd 预检拒绝**
+2. **[systemd](../02-基础知识/术语表.md#系统与服务) 预检拒绝**
 
     - **症状**：`sudo systemctl hibernate` 失败，但 `echo disk | sudo tee /sys/power/state` 正常工作
     - **原因**：systemd 在执行休眠前做容量预检，检查 swap 分区是否足够容纳已用内存。swapfile 只有 4G，而已用内存约 4.2G，systemd 直接拒绝
@@ -57,7 +57,7 @@ sudo btrfs device add /dev/nvme0n1p7 /
     - **症状**：`btrfs device remove` 报错 `No space left on device`
     - **原因**：数据分布到两个设备后，要把数据全部搬回 p6，但 p6 容量小于已用数据，无法回流
 
-5. **SELinux（假阳性）**
+5. **[SELinux](../02-基础知识/术语表.md#启动与安全)（假阳性）**
 
     日志中出现 SELinux AVC 拒绝，但关闭 SELinux 后休眠仍然失败，确认 SELinux 不是根因。
 

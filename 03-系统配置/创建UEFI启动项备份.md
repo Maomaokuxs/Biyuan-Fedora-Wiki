@@ -93,8 +93,8 @@ sudo efibootmgr -o 0000,0004,0003,2001,2002,2003
 
 UEFI 备份的是**引导加载器**（shim + grub），不复制内核和 initramfs。内核心和 initramfs 在 `/boot` 子卷上，两个启动项共享。
 
-- **日常更新**：不需要同步，备份项自动共享最新内核
-- **shim/grub 包大版本升级后**：需要手动同步
+- **日常更新**：不需要同步，备份项自动共享最新[内核](../02-基础知识/术语表.md#系统与服务)
+- **shim/[grub](../02-基础知识/术语表.md#启动与安全) 包大版本升级后**：需要手动同步
 
 ```bash
   sudo cp -a /boot/efi/EFI/fedora /boot/efi/EFI/fedora-backup

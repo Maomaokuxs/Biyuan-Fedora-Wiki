@@ -23,7 +23,7 @@ sudo dnf install fcitx5 fcitx5-chinese-addons fcitx5-configtool
     sudo dnf install fcitx5-rime
     ```
 
-2. 获取雾凇拼音配置文件压缩包
+2. 获取[雾凇拼音](../02-基础知识/术语表.md#输入法)配置文件压缩包
 
 - 下载压缩包
 
@@ -31,13 +31,13 @@ sudo dnf install fcitx5 fcitx5-chinese-addons fcitx5-configtool
   wget https://github.com/iDvel/rime-ice/archive/refs/heads/main.zip -O /tmp/rime-ice.zip
   ```
 
-- 解压（如果没安装 unzip 请 sudo dnf install unzip）
+- 解压（如果没安装 unzip 请 sudo [dnf](../02-基础知识/术语表.md#软件包与仓库) install unzip）
 
   ```bash
   unzip /tmp/rime-ice.zip -d /tmp/
   ```
 
-- 移动文件到 rime 目录
+- 移动文件到 [rime](../02-基础知识/术语表.md#输入法) 目录
 
   ```bash
   cp -rv /tmp/rime-ice-main/* ~/.local/share/fcitx5/rime/

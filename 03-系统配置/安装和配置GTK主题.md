@@ -4,8 +4,8 @@
 
 - 环境：
 
-  - Fedora 版本：Fedora Linux 44 x86_64
-  - 桌面: niri
+  - [Fedora](../02-基础知识/术语表.md#发行版与版本) 版本：Fedora Linux 44 x86_64
+  - 桌面: [niri](../02-基础知识/术语表.md#桌面与显示)
 
 ---
 
