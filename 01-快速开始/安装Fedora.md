@@ -6,7 +6,9 @@
 
 这篇讲怎么用 U 盘装 Fedora 45 KDE 版，跟着走就行。
 装完接着看[配置Fedora](../03-系统配置/配置Fedora.md)。
-装机过程也可以看我在 B 站发的视频，up 主是 [dnf](../02-基础知识/术语表.md#软件包与仓库)-笔原。
+装机过程也可以看我在 B 站发的视频，up 主是 dnf-笔原：
+
+[Fedora 45 最新安装攻略](https://www.bilibili.com/video/BV14hyHzqEbT/)
 
 ## 前置
 
