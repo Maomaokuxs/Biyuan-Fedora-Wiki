@@ -15,8 +15,8 @@
 2. (可选) 将 RTC 改为 UTC 模式
 
     ```bash
-    sudo timedatectl set-local-rtc 0
-    # Fedora 45 默认使用模式与 Windows 一致，双系统不建议修改。
+    sudo timedatectl set-local-rtc 0 --adjust-system-clock
+    # Fedora 默认用本地时间，与 Windows 一致，双系统不建议修改。
     ```
 
 - 更多说明可以看：
@@ -44,8 +44,9 @@
 3. 替换软件源
 
     ```bash
+    MIR=http://mirrors.tuna.tsinghua.edu.cn/fedora  # 清华镜像源
     sudo sed -e 's|^metalink=|#metalink=|g' \
-    -e 's|^#baseurl=.*|baseurl=http://mirrors.tuna.tsinghua.edu.cn/fedora|g' \
+    -e "s|^#baseurl=http://download.example/pub/fedora/linux|baseurl=$MIR|g" \
         -i.bak \
         /etc/yum.repos.d/fedora.repo \
         /etc/yum.repos.d/fedora-updates.repo
@@ -183,12 +184,12 @@ Fedora 默认不带私有解码器，不装解码器，浏览器里的视频放�
 ## KDE 显示与屏幕热区
 
 ```text
-设置 -> 显示器和监视器
+设置 -> 显示和监视器
 ```
 
 1. 修改显示和监视器设置
 
-    ![KDE 设置，显示器和监视器](../images/fedora/Fedora-configs/kde-config-2.png)
+    ![KDE 设置，显示和监视器](../images/fedora/Fedora-configs/kde-config-2.png)
 
 2. 关闭将鼠标移动至左上角屏幕边缘开启窗口平铺展示
 
@@ -261,7 +262,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 2. 在 KDE 设置中启用 Fcitx5 输入法
 
     ```text
-    设置 -> 键盘 -> 虚拟键盘 -> Fcitx5 Wayland 启动器
+    设置 -> 键盘 -> 虚拟键盘 -> Fcitx 5 Wayland 启动器
     ```
 
 - 更多说明建议看：
@@ -307,7 +308,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
     mv 模板 Templates
     mv 音乐 Music
     mv 图片 Pictures
-    mv 视频 Video
+    mv 视频 Videos
     mv 下载 Downloads
     mv 桌面 Desktop
     ```
@@ -316,7 +317,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
     ```bash
     # 1.安装软件包
-    sudo dnf install xdg-user-dirs-gtk-update
+    sudo dnf install xdg-user-dirs-gtk
 
     # 2.临时将语言设置为英文
     export LC_ALL=en_US.UTF-8
@@ -325,7 +326,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
     # 3.更新目录配置
     xdg-user-dirs-update --force 
 
-    # 4.如果使用的是 ked 桌面环境需要在文件管理器中重新配置标签页对应的路径
+    # 4.如果使用的是 KDE 桌面环境需要在文件管理器中重新配置标签页对应的路径
     ```
 
 - 更多说明可以看：
@@ -407,20 +408,17 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
     ```bash
     sudo vim /etc/default/grub
-
-    # 分辨率和刷新率根据实际需求设置，如果不添加没有问题。
-    找到 GRUB_CMDLINE_LINUX 这一行，在末尾添加（注意在引号内）：
-    video=1920x1080@60
-
-
-    # 记忆上一次所选启动项
-    GRUB_SAVEDEFAULT="true"
-
-    # 用于配合扫描其他操作系统
-    GRUB_DISABLE_OS_PROBER=false
     ```
 
-2. 更新 GRUB
+2. 按需改这几项：
+
+    - `video=1920x1080@60`：加到 `GRUB_CMDLINE_LINUX` 引号末尾。
+      改的是开机后控制台的分辨率，不是 GRUB 菜单本身的分辨率，
+      菜单分辨率用 `GRUB_GFXMODE`。这项可不加。
+    - `GRUB_SAVEDEFAULT="true"`：记忆上一次所选启动项。
+    - `GRUB_DISABLE_OS_PROBER=false`：配合扫描其他操作系统。
+
+3. 更新 GRUB
 
     ```bash
     sudo grub2-mkconfig -o /boot/grub2/grub.cfg
