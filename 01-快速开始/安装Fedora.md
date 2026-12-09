@@ -6,14 +6,15 @@
 
 这篇讲怎么用 U 盘装 Fedora 45 KDE 版，跟着走就行。
 装完接着看[配置Fedora](../03-系统配置/配置Fedora.md)。
-装机过程也可以看我在 B 站发的视频，up 主是 dnf-笔原：
+装机过程也可以看我在 B 站发的视频，up 主是笔原：
 
 [Fedora 45 最新安装攻略](https://www.bilibili.com/video/BV14hyHzqEbT/)
 
 ## 前置
 
 - 一个 8G 以上的 U 盘，制作启动盘会格式化，先把里面的东西备份好
-- Fedora 45 KDE 的镜像，从[官网](https://fedoraproject.org/zh-Hans/kde/)下载
+- Fedora 45 KDE 的镜像，从[官网](https://fedoraproject.org/zh-Hans/kde/)下载，
+  点 Fedora KDE Plasma Desktop 那个
 - 一台能进 BIOS 的电脑
 
 ## 步骤
@@ -26,7 +27,9 @@
 注意这会格式化 U 盘，先把里面的重要数据备份好。
 然后把下载好的 Fedora 镜像直接复制进 U 盘。
 重启电脑，进 BIOS 把首个启动项设为 U 盘。
-建议在 Windows 里关掉快速启动，用 Ventoy 的话还要在 BIOS 里关掉[安全启动](../02-基础知识/术语表.md#启动与安全)。
+建议在 Windows 里关掉快速启动，管理员 PowerShell 里跑 `powercfg /h off` 就行。
+用 Ventoy 的话还要在 BIOS 里关掉[安全启动](../02-基础知识/术语表.md#启动与安全)。
+用 Media Writer 的话安全启动不用关，Fedora 的启动文件是签过名的。
 进图形界面后选 Fedora 镜像文件就能引导启动了。
 
 官方也提供镜像烧录工具，用法看官方文档：
@@ -54,10 +57,23 @@
 当然 ntfs 格式的分区 Linux 也可以挂载，可读也可写，
 但不建议在当前系统上管理对方的分区，免得惹麻烦。
 
+双系统装在同一块盘上，先在 Windows 里做三件事：
+
+- 备份 BitLocker 恢复密钥：新笔记本的 Windows 11 默认就开了设备加密。
+  管理员 PowerShell 里跑 `manage-bde -status C:` 看 C 盘是不是加密的，
+  是的话再跑 `manage-bde -protectors -get C: -Type RecoveryPassword`，
+  把打出来的 48 位密钥存到这台机器以外（密码管理器、纸、微软账号都行），
+  别只留在要解锁的这块盘上。
+- 关快速启动（第 1 步已写）。
+- 在磁盘管理（diskmgmt.msc）里右键 C 盘选压缩卷，
+  空出未分配空间给 Fedora，至少 40G，Windows 那边也要留够更新的空间。
+  压缩不用先停 BitLocker。
+
 安装方式按情况选：
 
-- 与其他操作系统共享磁盘，可以先在目标磁盘上空出未分配的空间，
-  这样安装器会根据空闲空间的大小智能划分分区。
+- 与其他操作系统共享磁盘：装到空出来的未分配空间里，
+  原有分区一个不动。安装器检测到 Windows 会默认选这项，
+  双系统就选这个。
 - 使用整个磁盘，除非整块磁盘都是空的，
   或者整块磁盘上的文件都不再需要了，否则我强烈不建议用这种方式。
 - 挂载点配置，是最灵活的方案，和右上角菜单里的存储编辑器搭配最好。
@@ -65,6 +81,11 @@
   在存储编辑器上任何操作都是立刻进行的，没有反悔的余地。
   建议略读一下[Linux的文件系统](../02-基础知识/Linux的文件系统.md)，
   在这一节中我推荐了两种分区方案。
+
+双系统可以在这一步勾上“加密我的数据”，给 Fedora 也设个密码，
+Windows 是加密的，旁边这份也别裸着。
+如果安装器提示 /boot/efi 小于 500 MiB，点下一步继续就行，
+Fedora 复用 Windows 的 EFI 分区，只占 20M 左右。
 
 ### 6. 存储配置
 
@@ -85,6 +106,7 @@
 ## 验证
 
 装完重启，进到 KDE 桌面就算装好了。
+双系统的话重启后 [GRUB](../02-基础知识/术语表.md#启动与安全) 菜单里应该能看到 Windows Boot Manager。
 接着看[配置Fedora](../03-系统配置/配置Fedora.md)继续配。
 
 ## 踩坑
@@ -92,6 +114,9 @@
 - 制作启动盘会格式化 U 盘，先备份
 - 存储编辑器里的操作立刻生效，没有反悔的余地，动手前想清楚
 - 双系统建议一块磁盘装一个系统，别在当前系统里管理对方的分区
+- 双系统从 GRUB 里进 Windows 时如果让输 48 位 BitLocker 恢复密钥，
+  是正常的，输第 5 步里备份好的密钥就行，东西没坏。
+  想以后都不用输，看相关链接里那篇双系统文章的两种办法
 
 ## 相关链接
 
@@ -99,6 +124,8 @@
 - [Linux的文件系统](../02-基础知识/Linux的文件系统.md)
 - [Ventoy 官网](https://www.ventoy.net/cn/)
 - [Fedora Media Writer 官方文档][fmw-docs]
+- [Dual Boot Fedora 45 and Windows 11（ComputingForGeeks）][dualboot]
 
 [fmw]: https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#fedora_media_writer
 [fmw-docs]: https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/
+[dualboot]: https://computingforgeeks.com/dual-boot-fedora-windows-11/
