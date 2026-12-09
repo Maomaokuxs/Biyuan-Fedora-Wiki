@@ -26,107 +26,6 @@
 
 ---
 
-## 配置分辨率、刷新率和界面缩放匹配合适的屏幕显示
-
-![KDE 显示设置，分辨率、刷新率和缩放](../images/fedora/Fedora-configs/kde-config-3.png)
-
----
-
-## 配置 konsole
-
-1. 调整文字大小及字体
-
-    ```text
-    右键 -> 新建配置方案 -> 外观 -> 选择 -> 大小 -> 确定 -> 确定 
-    ```
-
-2. 将自定义方案设置为默认
-
-    ```text
-    右上角三条横杠 -> 设置 -> 配置konsole -> 配置方案 -> 设为默认 ->  确定
-    ```
-
----
-
-## 配置字体
-
-1. 启用第三方仓库
-
-    ```bash
-    sudo dnf install --nogpgcheck \
-        --repofrompath \
-        'terra,https://repos.fyralabs.com/terra$releasever' \
-        terra-release
-    ```
-
-2. 安装常用字体包
-
-    ```bash
-    sudo dnf install \
-        jetbrains-mono-fonts-all.noarch \
-        google-noto-emoji-fonts.noarch \
-        google-noto-sans-cjk-fonts.noarch \
-        jetbrainsmono-nerd-fonts \
-        fontawesome-fonts-all \
-        sarasa-gothic-fonts
-    ```
-
-- 参考文档：
-
-  - [terra](https://terrapkg.com/)
-
----
-
-- 更多说明可以看：
-
-  - [配置字体](配置字体.md)
-
-## 配置终端代理
->
-> 待更新：旧的 `.bashrc` 写 `http_proxy` 做法已不再适用，正在按 TUN 直连重写，写好前不要照旧做法配。
-
-## (可选) 将默认 Home 为中文文件夹修改为英文
-
-解决在终端中输入中文路径的痛点。
-
-1. 重命名
-
-    将中文目录重命名和启动的文件移动至新文件夹
-
-    ```bash
-    cd
-    mv 公共 Public
-    mv 文档 Documents
-    mv 模板 Templates
-    mv 音乐 Music
-    mv 图片 Pictures
-    mv 视频 Video
-    mv 下载 Downloads
-    mv 桌面 Desktop
-    ```
-
-2. 自动修改
-
-    ```bash
-    # 1.安装软件包
-    sudo dnf install xdg-user-dirs-gtk-update
-
-    # 2.临时将语言设置为英文
-    export LC_ALL=en_US.UTF-8
-    # 在重启或者注销后失效
-
-    # 3.更新目录配置
-    xdg-user-dirs-update --force 
-
-    # 4.如果使用的是 ked 桌面环境需要在文件管理器中重新配置标签页对应的路径
-    ```
-
-- 更多说明可以看：
-
-  - [将Home目录中的默认中文文件夹改为英文](将Home目录中的默认中文文件夹改为英文.md)
-
----
-
 ## 配置软件源并更新软件包
 
 1. 备份官方软件源
@@ -220,23 +119,6 @@
 
 ---
 
-## 配置主机名
-
-```bash
-sudo hostnamectl set-hostname fedora
-# fedora 改成需要的名字
-```
-
----
-
-## (可选) 配置系统级快照
-
-[Snapper-实现快照功能](../05-软件配置/Snapper-实现快照功能.md)
-
-注：在自由的系统中，需要自己确定每次执行的命令是什么功能，如果不确定使用系统快照是明智的选择。
-
----
-
 ## 安装显卡驱动
 
 1. NVIDIA显卡驱动
@@ -253,9 +135,173 @@ sudo hostnamectl set-hostname fedora
 
 ---
 
-## 添加更多的音频相关组件
+## (可选) 配置系统级快照
 
-[音频相关组件](音频相关组件.md)
+[Snapper-实现快照功能](../05-软件配置/Snapper-实现快照功能.md)
+
+注：在自由的系统中，需要自己确定每次执行的命令是什么功能，如果不确定使用系统快照是明智的选择。
+
+---
+
+## 配置分辨率、刷新率和界面缩放匹配合适的屏幕显示
+
+![KDE 显示设置，分辨率、刷新率和缩放](../images/fedora/Fedora-configs/kde-config-3.png)
+
+---
+
+## 配置 KDE
+
+```text
+设置 -> 显示器和监视器
+```
+
+1. 修改显示和监视器设置
+
+    ![KDE 设置，显示器和监视器](../images/fedora/Fedora-configs/kde-config-2.png)
+
+2. 关闭将鼠标移动至左上角屏幕边缘开启窗口平铺展示
+
+    ![KDE 设置，关闭屏幕边缘热区平铺](../images/fedora/Fedora-configs/kde-config-1.png)
+
+---
+
+## 配置字体
+
+1. 启用第三方仓库
+
+    ```bash
+    sudo dnf install --nogpgcheck \
+        --repofrompath \
+        'terra,https://repos.fyralabs.com/terra$releasever' \
+        terra-release
+    ```
+
+2. 安装常用字体包
+
+    ```bash
+    sudo dnf install \
+        jetbrains-mono-fonts-all.noarch \
+        google-noto-emoji-fonts.noarch \
+        google-noto-sans-cjk-fonts.noarch \
+        jetbrainsmono-nerd-fonts \
+        fontawesome-fonts-all \
+        sarasa-gothic-fonts
+    ```
+
+- 参考文档：
+
+  - [terra](https://terrapkg.com/)
+
+---
+
+- 更多说明可以看：
+
+  - [配置字体](配置字体.md)
+
+---
+
+## 安装输入法
+
+1. 安装 Fcitx5 软件包及工具
+
+    ```bash
+    sudo dnf install fcitx5 fcitx5-chinese-addons fcitx5-configtool kcm-fcitx5
+    ```
+
+    - `fcitx5`：Fcitx5 输入法主程序；
+    - `fcitx5-chinese-addons`：Fcitx5 额外中文包，提供拼音五笔等输入；
+    - `fcitx5-configtool`：Fcitx5 输入法配置工具；
+    - `kcm-fcitx5` : 将 Fcitx5 输入法配置集成到 KDE 桌面环境中的设置中。
+
+2. 在 KDE 设置中启用 Fcitx5 输入法
+
+    ```text
+    设置 -> 键盘 -> 虚拟键盘 -> Fcitx5 Wayland 启动器
+    ```
+
+- 更多说明建议看：
+
+  - [Fcitx5-输入法配置](../05-软件配置/Fcitx5-输入法配置.md)
+
+---
+
+## 配置 konsole
+
+1. 调整文字大小及字体
+
+    ```text
+    右键 -> 新建配置方案 -> 外观 -> 选择 -> 大小 -> 确定 -> 确定 
+    ```
+
+2. 将自定义方案设置为默认
+
+    ```text
+    右上角三条横杠 -> 设置 -> 配置konsole -> 配置方案 -> 设为默认 ->  确定
+    ```
+
+---
+
+## 配置终端代理
+>
+> 待更新：旧的 `.bashrc` 写 `http_proxy` 做法已不再适用，正在按 TUN 直连重写，写好前不要照旧做法配。
+
+---
+
+## (可选) 将默认 Home 为中文文件夹修改为英文
+
+解决在终端中输入中文路径的痛点。
+
+1. 重命名
+
+    将中文目录重命名和启动的文件移动至新文件夹
+
+    ```bash
+    cd
+    mv 公共 Public
+    mv 文档 Documents
+    mv 模板 Templates
+    mv 音乐 Music
+    mv 图片 Pictures
+    mv 视频 Video
+    mv 下载 Downloads
+    mv 桌面 Desktop
+    ```
+
+2. 自动修改
+
+    ```bash
+    # 1.安装软件包
+    sudo dnf install xdg-user-dirs-gtk-update
+
+    # 2.临时将语言设置为英文
+    export LC_ALL=en_US.UTF-8
+    # 在重启或者注销后失效
+
+    # 3.更新目录配置
+    xdg-user-dirs-update --force 
+
+    # 4.如果使用的是 ked 桌面环境需要在文件管理器中重新配置标签页对应的路径
+    ```
+
+- 更多说明可以看：
+
+  - [将Home目录中的默认中文文件夹改为英文](将Home目录中的默认中文文件夹改为英文.md)
+
+---
+
+## 配置 Firefox 浏览器
+
+```text
+右上角三条横线 -> 设置 -> 主页
+```
+
+1. (可选) 移除 Fedora 官方创建的标签页
+
+    ![Firefox 设置，移除 Fedora 官方标签页](../images/fedora/Fedora-configs/firefox-config-1.png)
+
+2. 更改搜索引擎为 Bing
+
+    ![Firefox 设置，更改搜索引擎为 Bing](../images/fedora/Fedora-configs/firefox-config-2.png)
 
 ---
 
@@ -304,28 +350,9 @@ sudo hostnamectl set-hostname fedora
 
 ---
 
-## 安装输入法
+## 添加更多的音频相关组件
 
-1. 安装 Fcitx5 软件包及工具
-
-    ```bash
-    sudo dnf install fcitx5 fcitx5-chinese-addons fcitx5-configtool kcm-fcitx5
-    ```
-
-    - `fcitx5`：Fcitx5 输入法主程序；
-    - `fcitx5-chinese-addons`：Fcitx5 额外中文包，提供拼音五笔等输入；
-    - `fcitx5-configtool`：Fcitx5 输入法配置工具；
-    - `kcm-fcitx5` : 将 Fcitx5 输入法配置集成到 KDE 桌面环境中的设置中。
-
-2. 在 KDE 设置中启用 Fcitx5 输入法
-
-    ```text
-    设置 -> 键盘 -> 虚拟键盘 -> Fcitx5 Wayland 启动器
-    ```
-
-- 更多说明建议看：
-
-  - [Fcitx5-输入法配置](../05-软件配置/Fcitx5-输入法配置.md)
+[音频相关组件](音频相关组件.md)
 
 ---
 
@@ -360,35 +387,14 @@ sudo hostnamectl set-hostname fedora
 
   - [Grub-配置grub](../05-软件配置/Grub-配置grub.md)
 
-## 配置 Firefox 浏览器
-
-```text
-右上角三条横线 -> 设置 -> 主页
-```
-
-1. (可选) 移除 Fedora 官方创建的标签页
-
-    ![Firefox 设置，移除 Fedora 官方标签页](../images/fedora/Fedora-configs/firefox-config-1.png)
-
-2. 更改搜索引擎为 Bing
-
-    ![Firefox 设置，更改搜索引擎为 Bing](../images/fedora/Fedora-configs/firefox-config-2.png)
-
 ---
 
-## 配置 KDE
+## 配置主机名
 
-```text
-设置 -> 显示器和监视器
+```bash
+sudo hostnamectl set-hostname fedora
+# fedora 改成需要的名字
 ```
-
-1. 修改显示和监视器设置
-
-    ![KDE 设置，显示器和监视器](../images/fedora/Fedora-configs/kde-config-2.png)
-
-2. 关闭将鼠标移动至左上角屏幕边缘开启窗口平铺展示
-
-    ![KDE 设置，关闭屏幕边缘热区平铺](../images/fedora/Fedora-configs/kde-config-1.png)
 
 ---
 
@@ -405,5 +411,3 @@ sudo hostnamectl set-hostname fedora
 一键装：`sudo dnf group install --with-optional virtualization`
 
 游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode gpu-screen-recorder
-
----
