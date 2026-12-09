@@ -1,20 +1,14 @@
 # 安装 Fedora
 
 > 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后验证：2026-12-09 · 状态：待验证
+>
+> 说明：这篇讲怎么用 U 盘装 Fedora 45 KDE 版，跟着走就行，装完接着看配置Fedora。
 
-## 说明
-
-这篇讲怎么用 U 盘装 Fedora 45 KDE 版，跟着走就行。
-装完接着看[配置Fedora](../03-系统配置/配置Fedora.md)。
-装机过程也可以看我在 B 站发的视频，up 主是笔原：
-
-[Fedora 45 最新安装攻略](https://www.bilibili.com/video/BV14hyHzqEbT/)
-
-## 前置
+## 前置条件
 
 - 一个 8G 以上的 U 盘，制作启动盘会格式化，先把里面的东西备份好
 - Fedora 45 KDE 的镜像，从[官网](https://fedoraproject.org/zh-Hans/kde/)下载，
-  点 Fedora KDE Plasma Desktop 那个
+  点 Fedora [KDE Plasma](../02-基础知识/术语表.md#桌面与显示) Desktop 那个
 - 一台能进 BIOS 的电脑
 
 ## 步骤
@@ -109,14 +103,20 @@ Fedora 复用 Windows 的 EFI 分区，只占 20M 左右。
 双系统的话重启后 [GRUB](../02-基础知识/术语表.md#启动与安全) 菜单里应该能看到 Windows Boot Manager。
 接着看[配置Fedora](../03-系统配置/配置Fedora.md)继续配。
 
-## 踩坑
+## 排查
 
-- 制作启动盘会格式化 U 盘，先备份
-- 存储编辑器里的操作立刻生效，没有反悔的余地，动手前想清楚
-- 双系统建议一块磁盘装一个系统，别在当前系统里管理对方的分区
-- 双系统从 GRUB 里进 Windows 时如果让输 48 位 BitLocker 恢复密钥，
-  是正常的，输第 5 步里备份好的密钥就行，东西没坏。
-  想以后都不用输，看相关链接里那篇双系统文章的两种办法
+1. **现象**：制作启动盘会格式化 U 盘，里面的东西全没了。
+   **原因**：做启动盘是把镜像写进整个 U 盘，不是拷个文件进去。
+   **解决**：先备份 U 盘里的重要数据。
+2. **现象**：存储编辑器里改了分区，立刻就生效了，没法反悔。
+   **原因**：存储编辑器上的操作都是立刻进行的。
+   **解决**：动手前想清楚，分区方案先定好。
+3. **现象**：双系统下想在当前系统里管理对方的分区。
+   **原因**：对方的分区归对方系统管，跨系统改容易惹麻烦。
+   **解决**：一块磁盘装一个系统，别在当前系统里动对方的分区。
+4. **现象**：双系统从 GRUB 里进 Windows，让输 48 位 BitLocker 恢复密钥。
+   **原因**：TPM 按启动链放密钥，走 GRUB 进 Windows 时启动链变了，TPM 不放密钥。
+   **解决**：输第 5 步里备份好的密钥就行，东西没坏。想以后都不用输，看相关文章里那篇双系统文章的两种办法。
 
 ## 相关链接
 
@@ -124,8 +124,13 @@ Fedora 复用 Windows 的 EFI 分区，只占 20M 左右。
 - [Linux的文件系统](../02-基础知识/Linux的文件系统.md)
 - [Ventoy 官网](https://www.ventoy.net/cn/)
 - [Fedora Media Writer 官方文档][fmw-docs]
-- [Dual Boot Fedora 45 and Windows 11（ComputingForGeeks）][dualboot]
+
+## 相关文章
+
+- [Fedora 45 最新安装攻略][bilibili]：我录的装机视频，跟着做就行。
+- [双系统安装（ComputingForGeeks）][dualboot]：同一块盘装双系统，BitLocker 密钥、快速启动、压缩卷都讲到了。
 
 [fmw]: https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#fedora_media_writer
 [fmw-docs]: https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/
 [dualboot]: https://computingforgeeks.com/dual-boot-fedora-windows-11/
+[bilibili]: https://www.bilibili.com/video/BV14hyHzqEbT/
