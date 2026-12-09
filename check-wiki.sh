@@ -6,11 +6,14 @@
 #   bash check-wiki.sh 文件...    只查给定的文件
 #   bash check-wiki.sh --all      全库查 markdownlint（现有 200 多处旧违规会报出来）
 #
-# 查四样，FAIL 任一项不为 0 就退出 1：
+# 查五样，FAIL 任一项不为 0 就退出 1：
 #   1. markdownlint 默认规则（DavidAnson 0.63.1 对应的规则，行宽 80）
 #   2. 全库内链 0 断链（按相对路径归一化）
 #   3. 导航一致：Home.md / README.md / _Sidebar.md 列的正文页一致
 #   4. 模板头：正文页首行是 # 标题，前 10 行里有 适用 / 最后验证 / 状态
+#   5. bash 语法：目标文件里的 ```bash 块过 bash -n（维护规矩 2026-12-09：
+#      每次维护后扫一遍改过的命令，语法先过 bash -n，语义再人工对照实测核对，
+#      别像 2026-12-09 那次把 sed 匹配改成 .* 吃掉路径后缀）
 # WARN 不影响退出码：导航里没有的孤儿页、全库旧违规数。
 set -u
 cd "$(dirname "$0")"
@@ -126,6 +129,40 @@ for f in "${TARGETS[@]}"; do
     head -n 10 "$f" | grep -q '状态：'   || fail "$f 缺少 状态："
 done
 say "OK: 模板头已查"
+
+# ---------- 5. bash 语法 ----------
+say "--- bash 语法 ---"
+BASH_FAIL=0
+for f in "${TARGETS[@]}"; do
+    case "$f" in Home.md|README.md|_Sidebar.md) continue ;; esac
+    [ -f "$f" ] || continue
+    BASH_OUT=$(python3 - "$f" <<'PY'
+import os, re, subprocess, sys, tempfile
+txt = open(sys.argv[1]).read()
+bad = 0
+for i, b in enumerate(re.findall(r"```[Bb]ash\n(.*?)```", txt, re.S)):
+    with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False) as fh:
+        fh.write(b)
+        fn = fh.name
+    r = subprocess.run(["bash", "-n", fn], capture_output=True, text=True)
+    os.unlink(fn)
+    if r.returncode:
+        print(f"  {sys.argv[1]} bash 块 {i}: {r.stderr.strip()}")
+        bad += 1
+print(bad)
+PY
+)
+    N=$(printf '%s\n' "$BASH_OUT" | tail -n 1)
+    if [ "$N" != "0" ]; then
+        printf '%s\n' "$BASH_OUT" | head -n -1
+        BASH_FAIL=1
+    fi
+done
+if [ "$BASH_FAIL" -eq 0 ]; then
+    say "OK: bash 语法已查"
+else
+    fail "bash 语法有问题，上面是清单"
+fi
 
 # ---------- 汇总 ----------
 if [ "$FAIL" -ne 0 ]; then
