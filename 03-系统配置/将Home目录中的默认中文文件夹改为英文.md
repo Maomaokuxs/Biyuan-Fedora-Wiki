@@ -13,7 +13,7 @@ mv 文档 Documents
 mv 模板 Templates
 mv 音乐 Music
 mv 图片 Pictures
-mv 视频 Video
+mv 视频 Videos
 mv 下载 Downloads
 mv 桌面 Desktop
 ```
@@ -22,7 +22,7 @@ mv 桌面 Desktop
 
 ```bash
 # 1.安装软件包
-sudo dnf install xdg-user-dirs-gtk-update
+sudo dnf install xdg-user-dirs-gtk
 
 # 2.临时将语言设置为英文
 export LC_ALL=en_US.UTF-8
@@ -31,7 +31,7 @@ export LC_ALL=en_US.UTF-8
 # 3.更新目录配置
 xdg-user-dirs-update --force 
 
-# 4.如果使用的是 ked 桌面环境需要在文件管理器中重新配置标签页对应的路径
+# 4.如果使用的是 KDE 桌面环境需要在文件管理器中重新配置标签页对应的路径
 ```
 
 ## 3.（可选）手动修改
@@ -50,5 +50,5 @@ XDG_VIDEOS_DIR="$HOME/Videos"
 XDG_PUBLICSHARE_DIR="$HOME/Public"
 XDG_TEMPLATES_DIR="$HOME/Templates"
 
-# 3.如果使用的是 ked 桌面环境需要在文件管理器中重新配置标签页对应的路径
+# 3.如果使用的是 KDE 桌面环境需要在文件管理器中重新配置标签页对应的路径
 ```
