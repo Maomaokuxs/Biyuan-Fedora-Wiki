@@ -295,10 +295,10 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
 1. 在 FlClash 里打开系统代理。
 
-2. 编辑 `.bashrc`，加上代理变量：
+2. 编辑 `.bashrc`，加上代理变量（7897 是这台机器的端口，FlClash 默认是 7890）：
 
     ```bash
-    # proxy，FlClash 默认端口 7897
+    # proxy
     export http_proxy=http://127.0.0.1:7897
     export https_proxy=http://127.0.0.1:7897
     export all_proxy=socks5://127.0.0.1:7897
