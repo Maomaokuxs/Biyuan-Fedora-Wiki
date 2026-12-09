@@ -340,3 +340,19 @@ nvim      流行的文本编辑器。
 hellwal   取色工具。
 mako      通知工具。
 ```
+
+日常：btop ncdu yt-dlp aria2 mpv bluedevil
+
+中文输入：fcitx5-autostart wqy-microhei-fonts
+
+截图：flameshot grim slurp
+
+虚拟化：qemu、libvirt、virt-manager、virt-viewer
+
+一键装：`sudo dnf group install --with-optional virtualization`
+
+游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode gpu-screen-recorder
+
+- 想把软件放到桌面或开始菜单：
+
+  - [创建桌面快捷方式](../06-一些问题/创建桌面快捷方式.md)
