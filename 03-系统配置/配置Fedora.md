@@ -289,11 +289,11 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
 ## 配置终端代理
 
-终端默认不走系统代理，两种方式二选一：系统代理只对认环境变量的程序生效，TUN 模式全部流量都走。
+终端默认不走系统代理，两种方式二选一：系统代理只对认环境变量的程序生效，[TUN](../02-基础知识/术语表.md#网络与代理) 模式全部流量都走。
 
 ### 方式一：系统代理
 
-1. 在 FlClash 里打开系统代理。
+1. 在 [FlClash](../02-基础知识/术语表.md#网络与代理) 里打开系统代理。
 
 2. 编辑 `.bashrc`，加上代理变量（7897 是这台机器的端口，FlClash 默认是 7890）：
 
@@ -317,7 +317,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
         | sudo tee /etc/sudoers.d/proxy
     ```
 
-4. dnf 不读环境变量，用 `sudo` 打开 `/etc/dnf/dnf.conf`，加上一行：
+4. [dnf](../02-基础知识/术语表.md#软件包与仓库) 不读环境变量，用 `sudo` 打开 `/etc/dnf/dnf.conf`，加上一行：
 
     ```ini
     proxy=http://127.0.0.1:7897

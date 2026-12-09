@@ -47,7 +47,7 @@ dnf repo list
 dnf repo list --all
 ```
 
-- 启用fedora官方仓库及RPM FUDION仓库
+- 启用fedora官方仓库及[RPM](../02-基础知识/术语表.md#软件包与仓库) FUDION仓库
 
 ```bash
 sudo dnf config-manager setopt <仓库ID>.enabled=1
