@@ -119,6 +119,33 @@
 
 ---
 
+## 安装多媒体解码器
+
+Fedora 默认不带私有解码器，不装的话浏览器里的视频放不了。
+上面开了 RPM Fusion 之后做两步：
+
+1. 把系统自带的精简版 ffmpeg 换成完整版
+
+    ```bash
+    sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+    ```
+
+2. 装 GStreamer 解码插件，给用 GStreamer 的播放器用
+
+    ```bash
+    sudo dnf install gstreamer1-plugins-bad-freeworld \
+        gstreamer1-plugins-ugly gstreamer1-plugin-libav
+    ```
+
+硬件加速按显卡走，装驱动那节里有。
+
+- 更多说明可以看：
+
+  - [安装Nvidia显卡驱动并开启硬件编解码](安装Nvidia显卡驱动并开启硬件编解码.md)
+  - [安装AMD和Intel显卡驱动](安装AMD和Intel显卡驱动.md)
+
+---
+
 ## 安装显卡驱动
 
 1. NVIDIA显卡驱动
@@ -128,6 +155,11 @@
 2. AMD 和 Intel 显卡驱动
 
     [安装AMD和Intel显卡驱动](安装AMD和Intel显卡驱动.md)
+
+- 开了安全启动的话，装完驱动要按这篇把 akmods 密钥导入 MOK，
+  不然驱动加载不了：
+
+  - [实现安全启动](实现安全启动.md)
 
 - 参考文档：
 
@@ -162,6 +194,20 @@
 2. 关闭将鼠标移动至左上角屏幕边缘开启窗口平铺展示
 
     ![KDE 设置，关闭屏幕边缘热区平铺](../images/fedora/Fedora-configs/kde-config-1.png)
+
+---
+
+## 更改系统语言
+
+装的是英文系统，先把系统语言换成简体中文，重新登录生效：
+
+```bash
+sudo localectl set-locale LANG=zh_CN.UTF-8
+```
+
+- 更多说明可以看：
+
+  - [更改系统语言](更改系统语言.md)
 
 ---
 
@@ -411,3 +457,7 @@ sudo hostnamectl set-hostname fedora
 一键装：`sudo dnf group install --with-optional virtualization`
 
 游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode gpu-screen-recorder
+
+- 想把软件放到桌面或开始菜单：
+
+  - [创建桌面快捷方式](../06-一些问题/创建桌面快捷方式.md)
