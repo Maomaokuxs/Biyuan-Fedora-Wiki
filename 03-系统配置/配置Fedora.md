@@ -295,13 +295,13 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 
 1. 在 [FlClash](../02-基础知识/术语表.md#网络与代理) 里打开系统代理。
 
-2. 编辑 `.bashrc`，加上代理变量（7897 是这台机器的端口，FlClash 默认是 7890）：
+2. 编辑 `.bashrc`，加上代理变量（FlClash 默认端口是 7890，改过端口就换成你自己的）：
 
     ```bash
     # proxy
-    export http_proxy=http://127.0.0.1:7897
-    export https_proxy=http://127.0.0.1:7897
-    export all_proxy=socks5://127.0.0.1:7897
+    export http_proxy=http://127.0.0.1:7890
+    export https_proxy=http://127.0.0.1:7890
+    export all_proxy=socks5://127.0.0.1:7890
     export no_proxy=localhost,127.0.0.1,::1
     ```
 
@@ -320,7 +320,7 @@ sudo localectl set-locale LANG=zh_CN.UTF-8
 4. [dnf](../02-基础知识/术语表.md#软件包与仓库) 不读环境变量，用 `sudo` 打开 `/etc/dnf/dnf.conf`，加上一行：
 
     ```ini
-    proxy=http://127.0.0.1:7897
+    proxy=http://127.0.0.1:7890
     ```
 
 ### 方式二：TUN 模式
