@@ -151,13 +151,6 @@ sudo rpm-ostree install 包名
 
 COPR 是个人构建，跨大版本升级比 RPM Fusion 更易卡住；命令行工具优先放 toolbox，不用时连 repo 文件一起删。
 
-## 11. 实测验证记录（2026-09-25，RTX 4060）
-
-- `nvidia-smi`：驱动 615.71.09，认卡正常
-- `vainfo`：Driver version: VA-API NVDEC driver
-- `ffmpeg -hwaccels`：cuda / vaapi / vdpau 均可用
-- 同一部署另含：fcitx5、distrobox、fastfetch、gstreamer 插件；旧部署保留可回滚
-
 ## 参考文档
 
 - [Howto/NVIDIA - RPM Fusion](https://rpmfusion.org/Howto/NVIDIA#OSTree_.28Silverblue.2FKinoite.2Fetc.29)
