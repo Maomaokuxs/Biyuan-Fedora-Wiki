@@ -1,4 +1,8 @@
-# 说明
+# 使用Nix包管理器
+
+> 适用：Fedora 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇讲怎么在 Fedora 上用 Nix 包管理器。
 
 可以在 [fedora](../02-基础知识/术语表.md#发行版与版本) 上使用 nix 包管理器来安装更多的软件供使用。
 
@@ -40,4 +44,4 @@ source ~/.bashrc
 
 - 参考：
 
-  [Changes/Nix package tool](https://fedoraproject.org/wiki/Changes/Nix_package_tool)
+[Changes/Nix package tool](https://fedoraproject.org/wiki/Changes/Nix_package_tool)
