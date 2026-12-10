@@ -1,6 +1,14 @@
-# 说明
+# 最小化安装Fedora
 
-这里说的最小化安装是指使用 [Fedora everything](https://fedoraproject.org/zh-Hans/misc/#everything)安装镜像来安装，并不选择使用任何的桌面环境，只安装基础工具，如果想要体验我的安装脚本可以跳转至[仓库主页](https://github.com/Maomaokuxs/Biyuan-Fedora-Learning)，具体使用说明在主页有说明。
+> 适用：Fedora 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇讲怎么用 Fedora Everything 镜像做最小化安装，只装基础工具、不选桌面环境。
+
+这里说的最小化安装是指使用
+[Fedora everything](https://fedoraproject.org/zh-Hans/misc/#everything)安装镜像来安装，
+并不选择使用任何的桌面环境，只安装基础工具，
+如果想要体验我的安装脚本可以跳转至[仓库主页](https://github.com/Maomaokuxs/Biyuan-Fedora-Learning)，
+具体使用说明在主页有说明。
 
 ## 配置终端字体
 
@@ -177,7 +185,8 @@ sudo dnf install xdg-desktop-portal-gnome xdg-desktop-portal-wlr
     sudo vi /etc/greetd/config.toml
     ```
 
-    在 greetd/tuigreet 中启动 Niri 出现黑屏，通常是因为显卡驱动环境变量没有传递给 Niri，或者是 Niri 在启动时无法获取 座席（Session）控制权。
+    在 greetd/tuigreet 中启动 Niri 出现黑屏，通常是因为显卡驱动环境变量没有传递给 Niri，或者是 Niri 在启动时无法获取
+座席（Session）控制权。
 
     ⚠️注意：我使用的是 NVIDIA 显卡，其他厂商的显卡可能有区别。
 
@@ -351,7 +360,8 @@ mako      通知工具。
 
 一键装：`sudo dnf group install --with-optional virtualization`
 
-游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode gpu-screen-recorder
+游戏：steam lutris wine winetricks dosbox-staging gamescope gamemode
+gpu-screen-recorder
 
 - 想把软件放到桌面或开始菜单：
 
