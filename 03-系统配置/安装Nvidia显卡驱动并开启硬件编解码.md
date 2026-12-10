@@ -4,6 +4,8 @@
 >
 > 说明：这篇讲装 Nvidia 显卡驱动并开启硬件编解码。
 
+## 前置条件
+
 - 注意当前作者设备环境
 
   - Fedora版本：Fedora Linux 44 (KDE Plasma Desktop Edition) x86_64
@@ -14,7 +16,20 @@
 
 - 建议关闭[安全启动](../02-基础知识/术语表.md#启动与安全)安装，如果需要启用务必看`检测安全启动并安装密钥`这一节的内容。
 
-## 1. 启用自由和非自由软件仓库
+## 命令速查
+
+| 命令 | 作用 |
+| --- | --- |
+| `sudo dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda` | 安装驱动主程序 |
+| `modinfo -F version nvidia` | 检测内核模块是否安装 |
+| `sudo akmods --rebuild --force` | 强制重建内核模块 |
+| `mokutil --sb-state` | 检测是否开启安全启动 |
+| `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` | 换成完整编解码器的 FFmpeg |
+| `nvidia-smi` | 查看显卡驱动状况 |
+
+## 步骤
+
+### 1. 启用自由和非自由软件仓库
 
 ```bash
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
@@ -32,7 +47,7 @@ sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
 sudo dnf config-manager --enable fedora-cisco-openh264
 ```
 
-## 2. 检查GPU型号
+### 2. 检查 GPU 型号
 
 ```bash
 /sbin/lspci | grep -e VGA
@@ -113,12 +128,7 @@ GPU。
 | 旧版 GeForce 5（FX 系列） | Fedora 20 |
 | 旧版 GeForce 2 至 GeForce 4 | Fedora 14 |
 
-- 参考文档：
-
-  - [Configuration - RPM Fusion](https://rpmfusion.org/Configuration#Installing_Free_and_Nonfree_Repositories)
-  - [Fedora 安装 NVIDIA 驱动的方法 （Fedora 42、43）](https://zhuanlan.zhihu.com/p/1904281445544989652)
-
-## 3. 安装驱动
+### 3. 安装驱动
 
 ⚠️注意：这一节是对 GeForce/Quadro/Tesla系列 的安装详细说明，对于其他系列只需要在上一节中找到对应的包替换命令即可。
 
@@ -179,11 +189,7 @@ sudo dracut --force
 sudo systemctl reboot
 ```
 
-- 参考文档：
-
-  - [NVIDIA](https://rpmfusion.org/Howto/NVIDIA#About_this_Howto)
-
-## 4. 检测安全启动并安装密钥
+### 4. 检测安全启动并安装密钥
 
 ⚠️ 注意：如果不使用安全启动这一部分不用看，即使不开启安全启动可以使用驱动，要关闭需要进入 bios 设置。
 
@@ -255,11 +261,7 @@ sudo systemctl reboot
     sudo mokutil --import /etc/pki/akmods/certs/public_key.der
     ```
 
-- 参考文章：
-
-  - [Secure Boot](https://rpmfusion.org/Howto/Secure%20Boot)
-
-## 5. 其他依赖
+### 5. 安装其他依赖
 
 - **NVENC / NVDEC**
 
@@ -290,7 +292,7 @@ sudo dnf install libva-nvidia-driver libva-utils libva-nvidia-driver
 sudo dnf swap ffmpeg-free ffmpeg --allowerasing
 ```
 
-## 6. 卸载驱动
+### 6. 卸载驱动
 
 ⚠️注意：如果需要使用英伟达显卡驱动不要执行本节命令。
 
@@ -298,17 +300,15 @@ sudo dnf swap ffmpeg-free ffmpeg --allowerasing
 sudo dnf remove xorg-x11-drv-nvidia\*
 ```
 
-- 参考文章：
+## 排查
 
-  - [fedora43 安装 nvidia 驱动以及开启视频编解码硬件加速 - 张火火isgudi - 博客园](https://www.cnblogs.com/zbyisgudi/p/19418112)
-  - [Howto/NVIDIA - RPM Fusion](https://rpmfusion.org/Howto/NVIDIA#About_this_Howto)
+ 1. **现象**：安装 `libva-nvidia-driver` 失败，
+    提示 `No match for argument: libva-nvidia-driver`，找不到这个软件包。  
+    **原因**：RPM Fusion 仓库没有启用，或者仓库里确实没有这个软件包。  
+    **解决**：先重新执行步骤 1 启用仓库的命令，再更新缓存后重装；如果还是报错，用搜索命令验证，确认没有后再手动编译安装（完整过程见下面）。
 
-## 7. 帮助
-
-1. 手动编译安装 libva-nvidia-driver
-
-    - 注意一点，在官方仓库中打包的github项目`vidia-vaapi-driver`被称为`libva-nvidia-driver`，
-      所以这一部分通常不用看。
+    注意一点，在官方仓库中打包的github项目`vidia-vaapi-driver`被称为`libva-nvidia-driver`，
+    所以这一部分通常不用看。
 
     ```bash
     # 0.错误示例
@@ -392,10 +392,9 @@ sudo dnf remove xorg-x11-drv-nvidia\*
     出现错误 vaInitialize failed with error code -1 (unknown libva error) 并且 VA-API 尝试加载多个路径下的 nvidia_drv_video.so 都失败了，说明 nvidia-vaapi-driver 仍然无法安装。
     ```
 
-2. 黑屏问题
-
-    - 如果重启进入桌面直接黑屏了,cpu 带核显的话还是能进桌面，但是会出现模块未加载的提示，解决办法参考以下操作，这个方法需要切换 tty 进行，
-      注意操作顺序。
+ 2. **现象**：重启进入桌面直接黑屏了（CPU 带核显的话还是能进桌面，但会出现模块未加载的提示）。  
+    **原因**：驱动模块没有加载。  
+    **解决**：切换到 tty，按下面顺序操作。
 
     ```bash
     # 1. 验证驱动是否安装成功，有输出版本号即成功，报错即失败，失败则进行下面操作
@@ -440,4 +439,15 @@ sudo dnf remove xorg-x11-drv-nvidia\*
     nvidia-smi
     ```
 
-    - 如果输出正常，能看到驱动和显卡信息则说明安装完成。
+    如果输出正常，能看到驱动和显卡信息则说明安装完成。
+
+## 相关链接
+
+- [Configuration - RPM Fusion](https://rpmfusion.org/Configuration#Installing_Free_and_Nonfree_Repositories)
+- [NVIDIA](https://rpmfusion.org/Howto/NVIDIA#About_this_Howto)
+- [Secure Boot](https://rpmfusion.org/Howto/Secure%20Boot)
+
+## 相关文章
+
+- [Fedora 安装 NVIDIA 驱动的方法 （Fedora 42、43）](https://zhuanlan.zhihu.com/p/1904281445544989652)
+- [fedora43 安装 nvidia 驱动以及开启视频编解码硬件加速 - 张火火isgudi - 博客园](https://www.cnblogs.com/zbyisgudi/p/19418112)
