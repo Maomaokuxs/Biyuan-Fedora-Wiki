@@ -1,6 +1,8 @@
-# 说明
+# Btrfs-多设备池休眠配置与踩坑记录
 
-根分区为 Btrfs 文件系统，原为单设备（`nvme0n1p6`）。为了扩容使用 `btrfs device add` 将第二个设备加入 Btrfs 存储池，此后休眠全面失效。本文记录了从单设备休眠正常工作到加入设备后休眠崩溃再到最终修复的全过程。
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：Btrfs 多设备池加入第二块设备后休眠失效的排查过程，以及改用独立 swap 分区的最终修复方案。
 
 环境：Fedora 44 KDE、Btrfs 多设备、UEFI + GRUB
 
@@ -22,22 +24,28 @@ resume=UUID=5434cf7c-7871-40ce-91d6-92a03d4ad7a0 resume_offset=8686766
 sudo btrfs device add /dev/nvme0n1p7 /
 ```
 
-休眠立即失败，报错 `Call to Hibernate failed: Specified resume device is missing or is not an active swap device`
+休眠立即失败，报错
+`Call to Hibernate failed: Specified resume device is missing or is not an active swap device`
 
 ## 2. 故障排查
 
 1. **UUID 歧义**
 
-    - **症状**：内核解析 `resume=UUID=5434cf7c-...` 时可能指向 `nvme0n1p7`（新设备）而非 `nvme0n1p6`，swapfile 的物理 extent 只在 `nvme0n1p6` 上，在 `nvme0n1p7` 上找不到 swap 签名
+    - **症状**：[内核](../02-基础知识/术语表.md#系统与服务)解析 `resume=UUID=5434cf7c-...` 时可能指向
+      `nvme0n1p7`（新设备）而非 `nvme0n1p6`，swapfile 的物理 extent 只在
+      `nvme0n1p6` 上，在 `nvme0n1p7` 上找不到 swap 签名
     - **验证**：两个设备共享同一个 Btrfs UUID，`/sys/power/resume` 可能指向错误设备
     - **修复**：使用 PARTUUID 替代 UUID，唯一标识 `nvme0n1p6`
 
-    UUID 是文件系统级别的标识，加入 Btrfs 池的多个设备共享同一 UUID。PARTUUID 是 GPT 分区表级别的标识，每个分区唯一，不受文件系统影响。
+    UUID 是文件系统级别的标识，加入 [Btrfs](../02-基础知识/术语表.md#文件系统与存储) 池的多个设备共享同一 UUID。
+    PARTUUID 是 GPT 分区表级别的标识，每个分区唯一，不受文件系统影响。
 
 2. **[systemd](../02-基础知识/术语表.md#系统与服务) 预检拒绝**
 
-    - **症状**：`sudo systemctl hibernate` 失败，但 `echo disk | sudo tee /sys/power/state` 正常工作
-    - **原因**：systemd 在执行休眠前做容量预检，检查 swap 分区是否足够容纳已用内存。swapfile 只有 4G，而已用内存约 4.2G，systemd 直接拒绝
+    - **症状**：`sudo systemctl hibernate` 失败，但
+      `echo disk | sudo tee /sys/power/state` 正常工作
+    - **原因**：systemd 在执行休眠前做容量预检，检查 swap 分区是否足够容纳已用内存。
+      swapfile 只有 4G，而已用内存约 4.2G，systemd 直接拒绝
 
     | 方式 | 行为 | 结果 |
     | ------ | ------ | ------ |
@@ -48,8 +56,10 @@ sudo btrfs device add /dev/nvme0n1p7 /
 
 3. **swapfile 跨设备分配（致命）**
 
-    - **症状**：`swapon` 失败，`btrfs inspect-internal map-swapfile -r` 返回 `ERROR: file stored on multiple devices`
-    - **原因**：Linux 内核不支持跨多个 Btrfs 设备的 swapfile。Btrfs 池中有多个设备时，mkswapfile 创建的文件可能被分配到不同设备上
+    - **症状**：`swapon` 失败，`btrfs inspect-internal map-swapfile -r` 返回
+      `ERROR: file stored on multiple devices`
+    - **原因**：Linux 内核不支持跨多个 Btrfs 设备的 swapfile。
+      Btrfs 池中有多个设备时，mkswapfile 创建的文件可能被分配到不同设备上
     - **结论**：只要 Btrfs 池有多设备，swapfile 就不可靠，必须改用独立 swap 分区
 
 4. **无法从池中移除设备**
@@ -63,7 +73,8 @@ sudo btrfs device add /dev/nvme0n1p7 /
 
 ## 3. 最终解决方案：独立 Swap 分区
 
-放弃 swapfile + Btrfs 多设备方案。swap 分区不依赖文件系统，无跨设备问题，不需要 `resume_offset`，使用 PARTUUID 定位无 UUID 歧义。
+放弃 swapfile + Btrfs 多设备方案。swap 分区不依赖文件系统，无跨设备问题，不需要 `resume_offset`，使用 PARTUUID
+定位无 UUID 歧义。
 
 ```bash
 # 1. 创建 swap 分区（16G）
