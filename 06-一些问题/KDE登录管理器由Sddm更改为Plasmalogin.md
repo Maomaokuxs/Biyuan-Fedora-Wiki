@@ -1,6 +1,8 @@
-# 说明
+# KDE登录管理器由Sddm更改为Plasmalogin
 
-因为 kde plasma 在 6.6 版本起将窗口管理器由原来 sddm 的更改为 plasmalogin，但是 fedora 安装最新版的桌面环境并不会主动替换，需要手动安装相关软件包并配置。
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：KDE Plasma 6.6 起登录管理器由 SDDM 换成 plasmalogin，手动安装并切换登录管理器的方法。
 
 ## 1.安装 plasmalogin
 
