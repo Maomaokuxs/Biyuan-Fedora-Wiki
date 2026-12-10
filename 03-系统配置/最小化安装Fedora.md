@@ -10,7 +10,9 @@
 如果想要体验我的安装脚本可以跳转至[仓库主页](https://github.com/Maomaokuxs/Biyuan-Fedora-Learning)，
 具体使用说明在主页有说明。
 
-## 配置终端字体
+## 步骤
+
+### 配置终端字体
 
 1. 临时更改
 
@@ -30,9 +32,7 @@
     保存退出。这样下次开机时，终端字体就会很大。
     ```
 
----
-
-## 更新系统软件包
+### 更新系统软件包
 
 1. 安装 [dnf](../02-基础知识/术语表.md#软件包与仓库) 插件
 
@@ -60,17 +60,13 @@
     sudo dnf upgrade
     ```
 
----
-
-## 配置snapper
+### 配置snapper
 
 [Snapper-实现快照功能](../05-软件配置/Snapper-实现快照功能.md)
 
 注：在自由的系统中，需要自己确定每次执行的命令是什么功能，如果不确定使用系统[快照](../02-基础知识/术语表.md#文件系统与存储)是明智的选择。
 
----
-
-## 安装显卡驱动
+### 安装显卡驱动
 
 1. [NVIDIA](../02-基础知识/术语表.md#显卡与音频)显卡[驱动](../02-基础知识/术语表.md#系统与服务)
 
@@ -84,9 +80,7 @@
 
   - [Fedora-Noble-Setup](https://github.com/wz790/Fedora-Noble-Setup?tab=readme-ov-file#first-things)
 
----
-
-## 配置fedora默认开机动画
+### 配置fedora默认开机动画
 
 1. 安装 [Plymouth](../02-基础知识/术语表.md#启动与安全) 核心组件
 
@@ -150,9 +144,7 @@
     force_drivers+=" nvidia nvidia_modeset nvidia_uvm nvidia_drm "
     ```
 
----
-
-## 安装niri
+### 安装niri
 
 ```bash
 # 核心：窗口管理器、终端、状态栏、壁纸、通知、应用启动器
@@ -165,9 +157,7 @@ sudo dnf install nautilus loupe
 sudo dnf install xdg-desktop-portal-gnome xdg-desktop-portal-wlr
 ```
 
----
-
-## 配置 Greetd + Tuigreet 作为窗口管理器
+### 配置 Greetd + Tuigreet 作为窗口管理器
 
 这是目前 Wayland 用户主流的选择。它运行在 TTY 模式下，外观极简，却能完美支持 Wayland 会话启动。
 
@@ -253,9 +243,7 @@ sudo dnf install xdg-desktop-portal-gnome xdg-desktop-portal-wlr
         sudo systemctl enable greetd
         ```
 
----
-
-## 配置GRUB
+### 配置GRUB
 
 1. 编辑 GRUB 配置
 
@@ -280,26 +268,20 @@ sudo dnf install xdg-desktop-portal-gnome xdg-desktop-portal-wlr
     sudo grub2-mkconfig -o /boot/grub2/grub.cfg
     ```
 
----
-
-## 更新系统
+### 更新系统
 
 ```bash
 sudo dnf upgrade
 ```
 
----
-
-## 修改主机名
+### 修改主机名
 
 ```bash
 sudo hostnamectl set-hostname fedora
 # fedora 改成需要的名字
 ```
 
----
-
-## （可选）将旧 @home 子卷复制到新系统
+### （可选）将旧 @home 子卷复制到新系统
 
 1. 交换 home[子卷](../02-基础知识/术语表.md#文件系统与存储)
 
@@ -317,9 +299,7 @@ sudo hostnamectl set-hostname fedora
 
         - 找到 rootflags=subvol=root（或你之前的名字），将其改为 rootflags=subvol=@root。
 
----
-
-## 安装需要的字体
+### 安装需要的字体
 
 - 在浏览器中下载字体解压后复制到 /home/your username/.local/share/fonts 目录下
 
@@ -333,9 +313,7 @@ Iosevka nerd font
 fc-cache -fv
 ```
 
----
-
-## 推荐软件
+### 推荐软件
 
 ```bash
 fastfetch 系统信息快速打印到终端的工具。
