@@ -1,10 +1,16 @@
-# 说明
+# copr-cli 打包软件包到 COPR
 
-本文总结将应用程序打包为 RPM 并上传到 COPR 仓库的完整流程。内容来源于实际打包 kazumi（Flutter）、hmcl（Java）、splayer/bilibili（Electron）、rime-ice（Rime 输入法方案）等应用的经验。
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇总结将应用程序打包为 [RPM](../02-基础知识/术语表.md#软件包与仓库) 并上传到 COPR 仓库的完整流程。
+
+本文总结将应用程序打包为 RPM 并上传到 COPR 仓库的完整流程。内容来源于实际打包 kazumi（Flutter）、hmcl（Java）、
+splayer/bilibili（Electron）、rime-ice（[Rime](../02-基础知识/术语表.md#输入法) 输入法方案）等应用的经验。
 
 ## COPR 是什么
 
-COPR 是 Fedora 官方的个人/第三方软件仓库平台，任何人都可以上传 SRPM 或通过 CLI 触发构建，用户通过 `dnf copr enable` 启用仓库后直接用 DNF 安装。
+COPR 是 Fedora 官方的个人/第三方软件仓库平台，任何人都可以上传 SRPM 或通过 CLI 触发构建，用户通过 `dnf copr enable`
+启用仓库后直接用 [DNF](../02-基础知识/术语表.md#软件包与仓库) 安装。
 
 ## 准备工作
 
@@ -258,7 +264,10 @@ sudo dnf upgrade myapp
 
 ## 注意事项
 
-- **依赖解析**：RPM 的 `find-requires` 会自动从 ELF 二进制扫描 soname 依赖，无需手动指定，但自带的 `.so` 需要排除（`%global _requires_exceptions lib*.so`）
-- **RPATH 清理**：Flutter 等框架打包的二进制可能嵌入 CI 机器的 RPATH，需用 `chrpath -d` 清理并设置 `$ORIGIN`
+- **依赖解析**：RPM 的 `find-requires` 会自动从 ELF 二进制扫描 soname 依赖，无需手动指定，但自带的 `.so`
+  需要排除（`%global _requires_exceptions lib*.so`）
+- **RPATH 清理**：Flutter 等框架打包的二进制可能嵌入 CI 机器的 RPATH，需用 `chrpath -d` 清理并设置
+  `$ORIGIN`
 - **COPR 构建环境**：是隔离的 mock chroot，无网络（只能访问 Source URL）、无 FUSE、无 GPU
-- **图标 URL**：GitHub 图标需用 raw 链接（`raw.githubusercontent.com` 而非 `github.com` 的 blob 页面）
+- **图标 URL**：GitHub 图标需用 raw 链接（`raw.githubusercontent.com` 而非 `github.com` 的
+  blob 页面）
