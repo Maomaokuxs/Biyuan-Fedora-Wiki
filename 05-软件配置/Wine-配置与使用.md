@@ -1,4 +1,8 @@
-# 说明
+# Wine 配置与使用
+
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇讲在 Fedora 上安装和配置 Wine，运行 Windows 程序。
 
 Wine 是 Linux 上运行 Windows 程序的兼容层。以下记录了在 Fedora 上安装和配置 Wine 的基本流程。
 
