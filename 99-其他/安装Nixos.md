@@ -1,4 +1,8 @@
-# 说明
+# 安装 NixOS
+
+> 适用：Fedora 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇讲安装 NixOS 的过程，包括联网、分区、配置与系统安装。
 
 安装 [fedora](../02-基础知识/术语表.md#发行版与版本) 的篇外故事。
 
@@ -77,15 +81,18 @@ cfdisk /dev/nvme1n1
 
 ## NixOS 系统配置
 
-NixOS 使用声明式配置系统，允许用户管理整个操作系统设置，包括已安装的软件包、系统服务、用户帐户、硬件设置和更详细的配置文件。此页面概述了如何使用和管理 NixOS 系统配置。
+NixOS 使用声明式配置系统，允许用户管理整个操作系统设置，包括已安装的软件包、系统服务、用户帐户、硬件设置和更详细的配置文件。此页面概述了如何使用和管理
+NixOS 系统配置。
 
 有关声明式配置的介绍，请参阅 NixOS Linux 发行版概述#声明式配置 和 NixOS 官方手册。
 
-安装 NixOS 时，默认系统配置模板由 nixos-generate-config 工具生成。 这会创建一个基本的 configuration.nix 文件以及相应的 hardware-configuration.nix 文件，后者捕获检测到的硬件设置和文件系统定义。 在更改 configuration.nix 后，可以使用 nixos-rebuild 应用它们
+安装 NixOS 时，默认系统配置模板由 nixos-generate-config 工具生成。 这会创建一个基本的 configuration.nix
+文件以及相应的 hardware-configuration.nix 文件，后者捕获检测到的硬件设置和文件系统定义。 在更改
+configuration.nix 后，可以使用 nixos-rebuild 应用它们
 
 - 启动引导器
 
-    默认为systemd-boot，如果要改成 GRUB 按下面的配置。
+    默认为systemd-boot，如果要改成 [GRUB](../02-基础知识/术语表.md#启动与安全) 按下面的配置。
 
     ```bash
       # 1. 禁用原有的 systemd-boot
