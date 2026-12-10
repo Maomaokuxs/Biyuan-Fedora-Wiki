@@ -1,6 +1,12 @@
-# 说明
+# Snapper 实现快照功能
 
-本篇文章旨在提供 snapper 使用的指南，如果需要一键配置脚本可以看看这个仓库[sysguides-snapper-fedora](https://github.com/SysGuides/sysguides-snapper-fedora)。
+> 适用：[Fedora](../02-基础知识/术语表.md#发行版与版本) 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇提供 Snapper 使用指南，实现 Btrfs 快照功能。
+
+本篇文章旨在提供 snapper 使用的指南，
+如果需要一键配置脚本可以看看这个仓库
+[sysguides-snapper-fedora](https://github.com/SysGuides/sysguides-snapper-fedora)。
 
 ## 1. 安装snapper，snapper-gui，btrfs-assistant等软件包
 
@@ -54,7 +60,8 @@
 
 2. 安装 dnf5-autosnapper
 
-    > dnf5-autosnapper 是 dnf5 的插件，执行 dnf 命令时自动创建 Snapper 快照，因为原作者没有构建 Fedora 44版本，于是我 fork 了原仓库维护了一个版本。
+    > dnf5-autosnapper 是 dnf5 的插件，执行 dnf 命令时自动创建 Snapper 快照，因为原作者没有构建 Fedora
+    > 44版本，于是我 fork 了原仓库维护了一个版本。
 
     - 启用第三方仓库
 
@@ -192,7 +199,8 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
 
 - **单独配置 QGROUP 参数**
 
-1. QGROUP 是 Quota Group（配额组）的缩写。它是 Btrfs 文件系统中的一种机制，专门用来统计和限制子卷（Subvolumes）及其快照（Snapshots）所占用的磁盘空间。
+1. QGROUP 是 Quota Group（配额组）的缩写。它是 Btrfs 文件系统中的一种机制，专门用来统计和限制子卷（Subvolumes）
+   及其快照（Snapshots）所占用的磁盘空间。
 
     ```bash
     sudo btrfs quota enable <挂载点> （开启内核支持）
@@ -484,7 +492,8 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
     sudo snapper -c root create-config /
     ```
 
-2. 遇到报错为： 创建配置失败 (creating btrfs subvolume .snapshots failed since it already exists)。
+2. 遇到报错为： 创建配置失败 (creating btrfs subvolume .snapshots failed since it already
+   exists)。
 
     - 删除相对应的[子卷](../02-基础知识/术语表.md#文件系统与存储)，比如根目录下
 
@@ -502,16 +511,20 @@ TIMELINE_MIN_AGE         │ 3600  # 自动生成的定时快照最小存活时�
 
 3. 遇到报错为：创建配置失败 (config already exists)。
 
-    说明已经创建了对应子卷的快照配置文件，如果要删除配置文件请执行下面命令，将root改为相对应的配置文件ID，请勿直接删除该/etc/snapper/configs/目录下的文件，因为在/etc/sysconfig/snapper中SNAPPER_CONFIGS参数记录着已经创建了的配置文件ID。
+    说明已经创建了对应子卷的快照配置文件，如果要删除配置文件请执行下面命令，将root改为相对应的配置文件ID，
+    请勿直接删除该/etc/snapper/configs/目录下的文件，
+    因为在/etc/sysconfig/snapper中SNAPPER_CONFIGS参数记录着已经创建了的配置文件ID。
 
     ```bash
     sudo snapper -c root delete-config 2>/dev/null
     # ⚠️注意：配置文件删除后对应的快照也会被删除，这将自动执行下列操作。
     ```
 
-    - 根据 `/usr/share/snapper/config-templates/default` 处的默认配置模板创建一个配置文件 `/etc/snapper/configs/root`。
+    - 根据 `/usr/share/snapper/config-templates/default` 处的默认配置模板创建一个配置文件
+      `/etc/snapper/configs/root`。
 
-    - 在 `/subvolume/.snapshots` 处创建一个子卷，用于存储未来该配置文件产生的子卷。子卷的路径将会是 `/subvolume/.snapshots/#/snapshot`，`#` 是子卷序号。
+    - 在 `/subvolume/.snapshots` 处创建一个子卷，用于存储未来该配置文件产生的子卷。子卷的路径将会是
+      `/subvolume/.snapshots/#/snapshot`，`#` 是子卷序号。
 
     ```text
     顶级子卷 (ID 5, 路径 /)
