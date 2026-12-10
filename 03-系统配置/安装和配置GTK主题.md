@@ -6,14 +6,25 @@
 
 以 Orchis 主题为例，通过下载 GitHub Releases 预编译包安装 GTK 主题，更新 GTK 2/3/4 配置，无需从源码编译。
 
+## 前置条件
+
 - 环境：
 
   - [Fedora](../02-基础知识/术语表.md#发行版与版本) 版本：Fedora Linux 44 x86_64
   - 桌面: [niri](../02-基础知识/术语表.md#桌面与显示)
 
----
+## 命令速查
 
-## 下载预编译主题
+| 命令 | 作用 |
+| --- | --- |
+| `mkdir -p ~/.themes` | 创建主题目录 |
+| `tar -xf Orchis.tar.xz -C ~/.themes/` | 解压主题包 |
+| `source ~/.bashrc` | 使环境变量生效 |
+| `rm -rf ~/.themes/Orchis*` | 卸载主题 |
+
+## 步骤
+
+### 1. 下载预编译主题
 
 从主题项目的 GitHub Releases 页面下载预编译 tar 包：
 
@@ -21,9 +32,7 @@
 curl -LO https://github.com/vinceliuice/Orchis-theme/releases/latest/download/Orchis.tar.xz
 ```
 
----
-
-## 解压到主题目录
+### 2. 解压到主题目录
 
 ```bash
 mkdir -p ~/.themes
@@ -32,9 +41,7 @@ tar -xf Orchis.tar.xz -C ~/.themes/
 
 解压后 `~/.themes/` 下会出现 `Orchis-Dark/`、`Orchis-Light/`、`Orchis-Dark-Compact/` 等目录。
 
----
-
-## 更换主题变体
+### 3. 更换主题变体
 
 Release 包通常包含所有颜色和尺寸变体。如需不同风格，直接修改配置文件中的主题名即可：
 
@@ -46,9 +53,7 @@ Release 包通常包含所有颜色和尺寸变体。如需不同风格，直接
 | `Orchis-Dark-Compact` | 深色紧凑 |
 | `Orchis-Light-Compact` | 浅色紧凑 |
 
----
-
-## 更新 GTK 3 配置
+### 4. 更新 GTK 3 配置
 
 `~/.config/gtk-3.0/settings.ini`：
 
@@ -56,9 +61,7 @@ Release 包通常包含所有颜色和尺寸变体。如需不同风格，直接
 gtk-theme-name=Orchis-Dark
 ```
 
----
-
-## 更新 GTK 4 配置
+### 5. 更新 GTK 4 配置
 
 `~/.config/gtk-4.0/settings.ini`：
 
@@ -66,9 +69,7 @@ gtk-theme-name=Orchis-Dark
 gtk-theme-name=Orchis-Dark
 ```
 
----
-
-## 更新 GTK 2 配置
+### 6. 更新 GTK 2 配置
 
 `~/.gtkrc-2.0`：
 
@@ -76,9 +77,7 @@ gtk-theme-name=Orchis-Dark
 gtk-theme-name="Orchis-Dark"
 ```
 
----
-
-## 设置环境变量
+### 7. 设置环境变量
 
 在 `~/.bashrc` 中写入：
 
@@ -86,9 +85,7 @@ gtk-theme-name="Orchis-Dark"
 export GTK_THEME=Orchis-Dark
 ```
 
----
-
-## 使配置生效
+### 8. 使配置生效
 
 ```bash
 source ~/.bashrc
@@ -96,19 +93,7 @@ source ~/.bashrc
 
 重新登录后主题将完全生效。
 
----
-
-## 验证配置
-
-```bash
-cat ~/.config/gtk-3.0/settings.ini | grep theme-name
-cat ~/.config/gtk-4.0/settings.ini | grep theme-name
-cat ~/.gtkrc-2.0 | grep theme-name
-```
-
----
-
-## 自定义主题参数
+### 9. （可选）自定义主题参数
 
 预编译包的主题样式已固定，无法直接调整圆角、透明度等参数。如需自定义，需要从源码编译：
 
@@ -135,7 +120,13 @@ cat ~/.gtkrc-2.0 | grep theme-name
 
 3. 编译需要 `sassc` 或 `dart-sass`。无 sudo 时可通过 npm 安装并创建包装脚本。
 
----
+## 验证
+
+```bash
+cat ~/.config/gtk-3.0/settings.ini | grep theme-name
+cat ~/.config/gtk-4.0/settings.ini | grep theme-name
+cat ~/.gtkrc-2.0 | grep theme-name
+```
 
 ## 卸载主题
 
@@ -143,8 +134,13 @@ cat ~/.gtkrc-2.0 | grep theme-name
 rm -rf ~/.themes/Orchis*
 ```
 
----
+## 相关链接
 
-- 参考文档：
+- [Orchis-theme](https://github.com/vinceliuice/Orchis-theme)
 
-  - [Orchis-theme](https://github.com/vinceliuice/Orchis-theme)
+## 配置位置与生效方式
+
+- GTK 3：`~/.config/gtk-3.0/settings.ini`，改完重新登录生效。
+- GTK 4：`~/.config/gtk-4.0/settings.ini`，改完重新登录生效。
+- GTK 2：`~/.gtkrc-2.0`，改完重新登录生效。
+- 环境变量：`~/.bashrc` 里的 `GTK_THEME`，`source ~/.bashrc` 后生效，重新登录后完全生效。
