@@ -96,28 +96,29 @@ df -h /boot                         # 应为 2G 分区
 
 ## 排查
 
- 1. **现象**：按顺序操作但重启后进不了系统，或者第二次重启失败，被迫进快照，越弄越乱。
-    **原因**：顺序错了。`/boot` 切到 ext4 后，EFI grub.cfg 没同步更新，同时 BLS 条目里的内核路径还带着
-`/@boot/` 前缀（ext4 上没有这个子卷），从 ext4 引导时找不到内核。fstab 指向 ext4，systemd 挂载 ext4 覆盖
-/boot，EFI 却仍指向 Btrfs，几处不同步就死循环。
-    **解决**：按这个顺序来，③ 到 ⑤ 必须在同一次会话中一次性完成：① 创建 ext4 分区 → ② 复制 /boot 内容到 ext4 → ③
-挂载 ext4 到 /boot → ④ 重装 shim-x64 + grub2-efi-x64 → ⑤ 修改 fstab 为 ext4 → ⑥ 重建 GRUB
-→ ⑦ 重启。迁完后 EFI 指向、BLS 内核路径、fstab 三者必须同步更新，缺一不可。
+ 1. **现象**：按顺序操作但重启后进不了系统，或者第二次重启失败，被迫进快照，越弄越乱。  
+    **原因**：顺序错了。`/boot` 切到 ext4 后，EFI grub.cfg 没同步更新。
+    同时 BLS 条目里的内核路径还带着 `/@boot/` 前缀（ext4 上没有这个子卷），从 ext4 引导时找不到内核。
+    fstab 指向 ext4，systemd 挂载 ext4 覆盖 /boot，EFI 却仍指向 Btrfs，几处不同步就死循环。  
+    **解决**：按这个顺序来，③ 到 ⑤ 必须在同一次会话中一次性完成。
+    ① 创建 ext4 分区 → ② 复制 /boot 内容到 ext4 → ③ 挂载 ext4 到 /boot。
+    ④ 重装 shim-x64 + grub2-efi-x64 → ⑤ 修改 fstab 为 ext4 → ⑥ 重建 GRUB → ⑦ 重启。
+    迁完后 EFI 指向、BLS 内核路径、fstab 三者必须同步更新，缺一不可。
 
- 2. **现象**：GRUB 报错 `sparse file not allow`。
-    **原因**：Btrfs 启用压缩后，GRUB 无法读取稀疏文件。
+ 2. **现象**：GRUB 报错 `sparse file not allow`。  
+    **原因**：Btrfs 启用压缩后，GRUB 无法读取稀疏文件。  
     **解决**：将 `/boot` 迁移到 ext4（本文完整流程）。
 
- 3. **现象**：GRUB 报错 `invalid environment block`。
-    **原因**：grubenv 中的 `env_block` 变量指向磁盘扇区，GRUB 更新后位置变化。
+ 3. **现象**：GRUB 报错 `invalid environment block`。  
+    **原因**：grubenv 中的 `env_block` 变量指向磁盘扇区，GRUB 更新后位置变化。  
     **解决**：
 
     ```bash
     sudo grub2-editenv /boot/grub2/grubenv unset env_block
     ```
 
- 4. **现象**：修改 BLS 条目后重启被还原。
-    **原因**：修改的是 Btrfs 快照中的文件（只读），不是 ext4 上的文件。
+ 4. **现象**：修改 BLS 条目后重启被还原。  
+    **原因**：修改的是 Btrfs 快照中的文件（只读），不是 ext4 上的文件。  
     **解决**：先确认 `/boot` 挂载的是哪个设备。
 
     ```bash
@@ -125,20 +126,20 @@ df -h /boot                         # 应为 2G 分区
     mount | grep /boot  # 确认设备
     ```
 
- 5. **现象**：EFI grub.cfg 被手动 sed 弄坏。
-    **原因**：手动改 EFI grub.cfg 时改坏了。
+ 5. **现象**：EFI grub.cfg 被手动 sed 弄坏。  
+    **原因**：手动改 EFI grub.cfg 时改坏了。  
     **解决**：
 
     ```bash
     sudo dnf reinstall shim-x64 grub2-efi-x64 -y
     ```
 
- 6. **现象**：在快照中无法运行 dnf。
-    **原因**：Snapper 快照的 RPM 数据库是只读的。
+ 6. **现象**：在快照中无法运行 dnf。  
+    **原因**：Snapper 快照的 RPM 数据库是只读的。  
     **解决**：重启进入真实 `@` 子卷后再执行。
 
- 7. **现象**：BLS 条目指向了快照子卷。
-    **原因**：在快照中运行了 `kernel-install add`，写入了当前快照路径。
+ 7. **现象**：BLS 条目指向了快照子卷。  
+    **原因**：在快照中运行了 `kernel-install add`，写入了当前快照路径。  
     **解决**：
 
     ```bash
