@@ -18,6 +18,7 @@
 | `efibootmgr -v` | 查看当前 UEFI 启动项 |
 | `sudo ls /boot/efi/EFI/` | 查看 EFI 分区内容 |
 | `sudo efibootmgr -o 0000,0004,0003,2001,2002,2003` | 调整启动顺序 |
+| `sudo efibootmgr -n 0003` | 下次开机进一次指定启动项 |
 
 ## 步骤
 
@@ -104,6 +105,48 @@ UEFI 备份的是**引导加载器**（shim + grub），不复制内核和 initr
 ```bash
   sudo cp -a /boot/efi/EFI/fedora /boot/efi/EFI/fedora-backup
   ```
+
+## 切换启动顺序
+
+启动顺序存在主板的 NVRAM 里，`efibootmgr -o` 改的就是它，改完下次开机生效。
+
+先看当前顺序：
+
+```bash
+efibootmgr | grep BootOrder
+```
+
+输出示例：
+
+```text
+BootOrder: 0000,0003,0004,2001,2002,2003
+```
+
+按顺序排：0000（Fedora）、0003（Windows）、0004（Fedora 备份），然后 U 盘、光盘、网卡。
+
+想换顺序，把编号按想要的顺序重排：
+
+```bash
+# 把 Windows 排到第一，Fedora 第二
+sudo efibootmgr -o 0003,0000,0004,2001,2002,2003
+```
+
+把 U 盘排到最前面也一样，只是编号换成 2001：
+
+```bash
+sudo efibootmgr -o 2001,0000,0003,0004,2002,2003
+```
+
+用完记得改回来，不然插着 U 盘开机时会先试 U 盘。
+
+只想下次开机进一次某个系统、不用改顺序，用 `-n`：
+
+```bash
+# 下次开机进一次 Windows，之后恢复原顺序
+sudo efibootmgr -n 0003
+```
+
+注意：双系统下 Windows 每次启动会把自己重新推回第一位。发现顺序又变回去了，就是这个原因，再从 Fedora 改一次就行。
 
 ## 验证
 
