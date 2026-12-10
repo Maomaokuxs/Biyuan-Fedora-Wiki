@@ -1,6 +1,8 @@
-# 说明
+# 解决与Windows系统共存的问题
 
-部分用户有双系统的需求，对于我来说 fedora 在当前来说是我的日常使用系统，但往往有些游戏并不支持启动，当然有一些解决方案，但是我还是希望有些事情简单点，所以下文用于解决一些共存方面的问题。
+> 适用：Fedora 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：双系统下时间不一致、[安全启动](../02-基础知识/术语表.md#启动与安全)、快速启动锁住 NTFS 分区与文件共享等共存问题的解决方法。
 
 ## 0.建议
 
@@ -12,7 +14,8 @@
 
 - **现象**
   
-  对于北京时间（UTC+8），linux 与 windows 之间会相差八个小时，而且 windows 在启动系统时并不会自行同步时间，需要在设置里手动同步时间，在下一次进入 linux 之后进入 windows 时间又会恢复原状。
+  对于北京时间（UTC+8），linux 与 windows 之间会相差八个小时，而且 windows 在启动系统时并不会自行同步时间，
+  需要在设置里手动同步时间，在下一次进入 linux 之后进入 windows 时间又会恢复原状。
 
 - **原因**
 
@@ -24,7 +27,8 @@
 
 - **解决办法**
 
-- 如果 Linux 使用的是 RTC 那么不需要更改 Windows 系统与 Fedora 系统可以同步，使用下面的命令查看，除非你需要使用 UTC 才需要修改 Windows 注册表。
+- 如果 Linux 使用的是 RTC 那么不需要更改 Windows 系统与 Fedora 系统可以同步，使用下面的命令查看，除非你需要使用 UTC
+  才需要修改 Windows 注册表。
 
 ```bash
 biyuan@fedora:~$ timedatectl 
@@ -67,13 +71,16 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
 - **原因**
 
-部分主板是默认开启安全启动，在开启后，主板只会引导经过微软签名的 shim 程序，fedora 是支持安全启动的，但可能因为制作启动 U 盘时可能出现了问题，导致无法启动。
+部分主板是默认开启安全启动，在开启后，主板只会引导经过微软签名的 shim 程序，fedora 是支持安全启动的，但可能因为制作启动 U 盘时可能出现了问题，
+导致无法启动。
 
 - **解决办法**
 
 - 最简单的就是直接将安全启动关闭，如果有需要可以安装完之后看 [实现安全启动](../03-系统配置/实现安全启动.md)来实现相关功能。
 
-- 如果你就是要不关闭安全启动去安装系统，那么使用用官方的 U 盘制作工具[Fedora Media Writer](https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#fedora_media_writer)。
+- 如果你就是要不关闭安全启动去安装系统，那么使用用官方的 U
+  盘制作工具
+  [Fedora Media Writer](https://docs.fedoraproject.org/en-US/fedora/latest/preparing-boot-media/#fedora_media_writer)。
 
 ## 3.开启了 windows 快速启动 linux 无法挂载  ntfs 文件系统的分区
 
@@ -104,7 +111,8 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
         # 查看的是 IPv4 地址 . . . . . . . . . . . . :
         ```
 
-        注意：请记住 Windows 的 IP 地址 和 用户名（如果是微软账户，通常是邮箱或设置里的显示名），网络共享路径的格式是：\\计算机名\分享名 或 \\IP地址\分享名。
+        注意：请记住 Windows 的 IP 地址 和 用户名（如果是微软账户，通常是邮箱或设置里的显示名），网络共享路径的格式是：
+        \\计算机名\分享名 或 \\IP地址\分享名。
 
         - 确定共享磁盘或目录
 
@@ -197,7 +205,8 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
       credentials=/home/biyuan/.smbcredentials，指定凭据文件路径，避免密码明文暴露在 /etc/fstab 中。
 
-      uid=1000,gid=1000指定挂载后所有文件和目录的属主、属组为 Linux 用户 UID 1000 / GID 1000（通常是第一个普通用户）。
+      uid=1000,gid=1000指定挂载后所有文件和目录的属主、属组为 Linux 用户 UID 1000 / GID
+      1000（通常是第一个普通用户）。
 
       vers=3.0，强制使用 SMB 3.0 协议通信。
 
@@ -205,7 +214,8 @@ reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
       x-[systemd](../02-基础知识/术语表.md#系统与服务).idle-timeout=60，空闲 60 秒后自动卸载该共享。
 
-      actimeo=3，目录项/文件属性缓存超时时间，单位秒，避免频繁查询服务器，属性缓存保持有效 3 秒。3 秒内再次 ls 直接读缓存，不发网络请求。
+      actimeo=3，目录项/文件属性缓存超时时间，单位秒，避免频繁查询服务器，属性缓存保持有效 3 秒。3 秒内再次 ls 直接读缓存，
+      不发网络请求。
 
       0 0
       第一个 0：不被 dump 备份（现代系统几乎不用）。
