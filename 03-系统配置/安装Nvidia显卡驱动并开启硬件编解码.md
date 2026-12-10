@@ -1,4 +1,8 @@
-# 说明
+# 安装Nvidia显卡驱动并开启硬件编解码
+
+> 适用：Fedora 45（KDE） · 最后验证：2026-12-10 · 状态：待验证
+>
+> 说明：这篇讲装 Nvidia 显卡驱动并开启硬件编解码。
 
 - 注意当前作者设备环境
 
@@ -44,7 +48,9 @@ sudo dnf config-manager --enable fedora-cisco-openh264
 /sbin/lspci | grep -e 3D
 ```
 
-根据 GPU 型号查询可用驱动的最新版本号，需要查看驱动版本支持的显卡可以查看[Unix Driver Archive](https://www.nvidia.com/en-us/drivers/unix/#)。
+根据 GPU 型号查询可用驱动的最新版本号，
+需要查看驱动版本支持的显卡可以查看
+[Unix Driver Archive](https://www.nvidia.com/en-us/drivers/unix/#)。
 
 1. GeForce/Quadro/Tesla系列
 
@@ -58,7 +64,8 @@ sudo dnf config-manager --enable fedora-cisco-openh264
 
 2. 旧版 GTX 800/900/10
 
-    支持当前稳定版 Xorg 服务器发行版，此驱动程序适用于 2014 年至 2017 年间发布的任何 NVIDIA Maxwell 和 Pascal GPU。
+    支持当前稳定版 Xorg 服务器发行版，此驱动程序适用于 2014 年至 2017 年间发布的任何 NVIDIA Maxwell 和 Pascal
+GPU。
 
     ```bash
     sudo dnf update -y
@@ -78,7 +85,8 @@ sudo dnf config-manager --enable fedora-cisco-openh264
 
 4. 旧版 GeForce 400/500
 
-    支持当前稳定版 Xorg 服务器发行版。NVIDIA 已于 2022 年底停止维护（EOL）。仍以“尽力而为”的方式提供（较新内核可能导致无法使用，如无积极维护将随时停止支持）。
+    支持当前稳定版 Xorg 服务器发行版。NVIDIA 已于 2022 年底停止维护（EOL）。仍以“尽力而为”的方式提供（较新内核可能导致无法使用，
+如无积极维护将随时停止支持）。
 
     ```bash
     sudo dnf update -y
@@ -88,7 +96,8 @@ sudo dnf config-manager --enable fedora-cisco-openh264
 
 5. 旧版 GeForce 8/9/200/300
 
-    支持当前稳定版 Xorg 服务器发行版。NVIDIA 已于 2019 年底停止维护（EOL）。仍以“尽力而为”的方式提供（较新内核可能导致无法使用，如无积极维护将随时停止支持）。
+    支持当前稳定版 Xorg 服务器发行版。NVIDIA 已于 2019 年底停止维护（EOL）。仍以“尽力而为”的方式提供（较新内核可能导致无法使用，
+如无积极维护将随时停止支持）。
 
     ```bash
     sudo dnf update -y
@@ -113,7 +122,10 @@ sudo dnf config-manager --enable fedora-cisco-openh264
 
 ⚠️注意：这一节是对 GeForce/Quadro/Tesla系列 的安装详细说明，对于其他系列只需要在上一节中找到对应的包替换命令即可。
 
-Fedora 的 RPM Fusion 仓库提供 akmod-nvidia 驱动，akmod 指的是 Automatic Kernel Module，基于 DKMS (Dynamic Kernal Module Support) ，能在系统内核升级时自动触发 Nvidia 内核模块重新编译，自动保证驱动与内核兼容，免去每次更新内核都要手动编译Nvidia内核模块的麻烦。另外 akmod-nvidia 自动处理相关依赖，不会与系统配置冲突，使用官方脚本安装需要提前手动安装依赖 gcc 、kernel-devel 等，因此 Fedora 推荐使用 RPM Fusion 的驱动。
+Fedora 的 RPM Fusion 仓库提供 akmod-nvidia 驱动，akmod 指的是 Automatic Kernel Module，基于
+DKMS (Dynamic Kernal Module Support) ，能在系统内核升级时自动触发 Nvidia 内核模块重新编译，自动保证驱动与内核兼容，
+免去每次更新内核都要手动编译Nvidia内核模块的麻烦。另外 akmod-nvidia 自动处理相关依赖，不会与系统配置冲突，
+使用官方脚本安装需要提前手动安装依赖 gcc 、kernel-devel 等，因此 Fedora 推荐使用 RPM Fusion 的驱动。
 
 - 安装前更新系统
 
@@ -137,7 +149,9 @@ sudo dnf install akmod-nvidia xorg-x11-drv-nvidia-cuda
 sudo dnf mark user akmod-nvidia
 ```
 
-⚠️ 注意：这里安装时需要根据显卡型号选择正确的驱动版本号（一般来说十年内的卡都能用最新驱动），上面的命令安装的是最新驱动，如果需要安装旧版驱动，请搜索对应的包名 比如 xorg-x11-drv-nvidia-470xx akmod-nvidia-470xx xorg-x11-drv-nvidia-470xx-cuda ，请注意旧版需要安装的是三个包。搜索命令可用例如 dnf search akmod-nvidia。
+⚠️ 注意：这里安装时需要根据显卡型号选择正确的驱动版本号（一般来说十年内的卡都能用最新驱动），上面的命令安装的是最新驱动，如果需要安装旧版驱动，
+请搜索对应的包名 比如 xorg-x11-drv-nvidia-470xx akmod-nvidia-470xx
+xorg-x11-drv-nvidia-470xx-cuda ，请注意旧版需要安装的是三个包。搜索命令可用例如 dnf search akmod-nvidia。
 
 - 完成后运行命令检测内核模块是否安装
 
@@ -149,7 +163,8 @@ modinfo -F version nvidia
 
 - 如果输出错误信息或者没有输出，请等待模块编译完成再尝试，（官方文档的描述是最长5分钟）。
 
-- 可以使用这个命令查看是否编译完成 `systemctl list-jobs` ，如果有akmod.service说明还在编译中，等待任务结束驱动才可用，如果不确定是否编译完成直接执行下面的命令重新编译。
+- 可以使用这个命令查看是否编译完成 `systemctl list-jobs` ，如果有akmod.service说明还在编译中，等待任务结束驱动才可用，
+  如果不确定是否编译完成直接执行下面的命令重新编译。
 
 ```bash
 sudo akmods --rebuild --force
@@ -266,7 +281,8 @@ sudo dnf install libva-nvidia-driver libva-utils libva-nvidia-driver
 
 - (可选) **ffmpeg**
 
-如果解码 H.264 还是卡顿，那么需要执行以下命令将 fedora 官方仓库提供的只包含自由/开源编解码器的 FFmpeg 更改为 RPM Fusion 仓库中包含完整编解码器（包括非自由如 H.264）的 FFmpeg
+如果解码 H.264 还是卡顿，那么需要执行以下命令将 fedora 官方仓库提供的只包含自由/开源编解码器的 FFmpeg 更改为 RPM Fusion
+仓库中包含完整[编解码器](../02-基础知识/术语表.md#系统与服务)（包括非自由如 H.264）的 FFmpeg
 
 在执行之前确保开启了 [RPM Fusion](../02-基础知识/术语表.md#发行版与版本) 仓库的软件源
 
@@ -291,7 +307,8 @@ sudo dnf remove xorg-x11-drv-nvidia\*
 
 1. 手动编译安装 libva-nvidia-driver
 
-    - 注意一点，在官方仓库中打包的github项目`vidia-vaapi-driver`被称为`libva-nvidia-driver`，所以这一部分通常不用看。
+    - 注意一点，在官方仓库中打包的github项目`vidia-vaapi-driver`被称为`libva-nvidia-driver`，
+      所以这一部分通常不用看。
 
     ```bash
     # 0.错误示例
@@ -377,7 +394,8 @@ sudo dnf remove xorg-x11-drv-nvidia\*
 
 2. 黑屏问题
 
-    - 如果重启进入桌面直接黑屏了,cpu 带核显的话还是能进桌面，但是会出现模块未加载的提示，解决办法参考以下操作，这个方法需要切换 tty 进行，注意操作顺序。
+    - 如果重启进入桌面直接黑屏了,cpu 带核显的话还是能进桌面，但是会出现模块未加载的提示，解决办法参考以下操作，这个方法需要切换 tty 进行，
+      注意操作顺序。
 
     ```bash
     # 1. 验证驱动是否安装成功，有输出版本号即成功，报错即失败，失败则进行下面操作
